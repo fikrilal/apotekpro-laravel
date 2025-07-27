@@ -1,0 +1,44 @@
+/* Bootstrap CSS */
+@import "bootstrap/dist/css/bootstrap.min.css";
+
+/* AdminLTE CSS */
+@import "admin-lte/dist/css/adminlte.min.css";
+
+/* Font Awesome */
+@import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css");
+
+/* Google Fonts */
+@import url("https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback");
+
+/* Custom ApotekPro Styles */
+.brand-text {
+    font-weight: bold;
+}
+
+.content-wrapper {
+    background-color: #f4f6f9;
+}
+
+/* Custom card styles */
+.card {
+    box-shadow: 0 0 1px rgba(0, 0, 0, 0.125), 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+/* Sidebar enhancements */
+.sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link.active {
+    background-color: #007bff;
+    color: #fff;
+}
+
+/* Custom button styles */
+.btn-apotekpro {
+    background-color: #28a745;
+    border-color: #28a745;
+    color: #fff;
+}
+
+.btn-apotekpro:hover {
+    background-color: #218838;
+    border-color: #1e7e34;
+    color: #fff;
+}
