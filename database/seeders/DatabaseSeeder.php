@@ -12,6 +12,13 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        // Seed pharmacy data in correct order (suppliers first, then drugs)
+        $this->call([
+            SupplierSeeder::class,
+            CustomerSeeder::class,
+            DrugSeeder::class,
+        ]);
+
         // \App\Models\User::factory(10)->create();
 
         // \App\Models\User::factory()->create([
