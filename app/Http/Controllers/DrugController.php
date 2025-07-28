@@ -220,10 +220,9 @@ class DrugController extends Controller
     {
         try {
             $drugs = Drug::with('supplier')
-                        ->active()
                         ->expired()
-                        ->latest('TanggalKadaluarsa')
-                        ->paginate(10);
+                        ->orderBy('TanggalKadaluarsa', 'desc')
+                        ->paginate(15);
             
             return view('drugs.expired', compact('drugs'));
         } catch (\Exception $e) {

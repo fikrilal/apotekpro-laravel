@@ -58,6 +58,12 @@ This technical documentation serves as a complete learning resource and referenc
 -   [**25-TROUBLESHOOTING.md**](./25-TROUBLESHOOTING.md) - Common issues and solutions
 -   [**26-GLOSSARY.md**](./26-GLOSSARY.md) - Technical terms and definitions
 
+### 🔧 Implementation Deep Dives
+
+-   [**27-SALES-REPORTING.md**](./27-SALES-REPORTING.md) - Sales reporting system implementation
+-   [**28-DATABASE-CORRECTIONS.md**](./28-DATABASE-CORRECTIONS.md) - Database schema corrections and real implementation
+-   [**29-DASHBOARD-ENHANCEMENT.md**](./29-DASHBOARD-ENHANCEMENT.md) - Dashboard UI enhancement and navigation improvements
+
 ## 🎓 Learning Path
 
 ### For Beginners
@@ -112,6 +118,9 @@ This technical documentation serves as a complete learning resource and referenc
 -   ✅ **Database Seeding** - Complete
 -   ✅ **Controllers** - Complete
 -   ✅ **Admin Interface** - Complete
+-   ✅ **Dashboard Enhancement** - Complete
+-   ✅ **Sales Reporting System** - Complete
+-   ✅ **Database Schema Corrections** - Complete
 -   ⏳ **Authentication** - Pending
 -   ⏳ **Testing** - Pending
 

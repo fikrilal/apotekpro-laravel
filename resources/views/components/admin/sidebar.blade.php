@@ -176,51 +176,6 @@
                                 New Purchase Order
                             </a>
                         </li>
-                        <li class="nav-item">
-                            <a href="#" class="nav-link text-light py-1 px-3 d-flex align-items-center">
-                                <i class="fas fa-circle me-2 small"></i>
-                                Purchase Analytics
-                                <span class="badge bg-info ms-auto">Soon</span>
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-            </li>
-
-            <!-- Sales Management -->
-            <li class="nav-item">
-                <a class="nav-link text-white d-flex align-items-center py-2 px-3" 
-                   data-bs-toggle="collapse" 
-                   data-bs-target="#salesSubmenu" 
-                   aria-expanded="false"
-                   role="button">
-                    <i class="fas fa-cash-register me-2"></i>
-                    Sales
-                    <i class="fas fa-chevron-down ms-auto small"></i>
-                </a>
-                <div class="collapse" id="salesSubmenu">
-                    <ul class="nav nav-pills flex-column ms-3">
-                        <li class="nav-item">
-                            <a href="#" class="nav-link text-light py-1 px-3 d-flex align-items-center">
-                                <i class="fas fa-circle me-2 small"></i>
-                                New Sale
-                                <span class="badge bg-info ms-auto">Soon</span>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="#" class="nav-link text-light py-1 px-3 d-flex align-items-center">
-                                <i class="fas fa-circle me-2 small"></i>
-                                Sales History
-                                <span class="badge bg-info ms-auto">Soon</span>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="#" class="nav-link text-light py-1 px-3 d-flex align-items-center">
-                                <i class="fas fa-circle me-2 small"></i>
-                                Daily Report
-                                <span class="badge bg-info ms-auto">Soon</span>
-                            </a>
-                        </li>
                     </ul>
                 </div>
             </li>
@@ -239,21 +194,20 @@
                 <div class="collapse" id="reportsSubmenu">
                     <ul class="nav nav-pills flex-column ms-3">
                         <li class="nav-item">
-                            <a href="#" class="nav-link text-light py-1 px-3 d-flex align-items-center">
+                            <a href="{{ route('reports.sales') }}" class="nav-link text-light {{ Request::routeIs('reports.sales') ? 'active bg-secondary' : '' }} py-1 px-3">
                                 <i class="fas fa-circle me-2 small"></i>
                                 Sales Report
-                                <span class="badge bg-info ms-auto">Soon</span>
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="#" class="nav-link text-light py-1 px-3 d-flex align-items-center">
+                            <a href="{{ route('reports.inventory') }}" class="nav-link text-light {{ Request::routeIs('reports.inventory') ? 'active bg-secondary' : '' }} py-1 px-3 d-flex align-items-center">
                                 <i class="fas fa-circle me-2 small"></i>
                                 Inventory Report
                                 <span class="badge bg-info ms-auto">Soon</span>
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="#" class="nav-link text-light py-1 px-3 d-flex align-items-center">
+                            <a href="{{ route('reports.financial') }}" class="nav-link text-light {{ Request::routeIs('reports.financial') ? 'active bg-secondary' : '' }} py-1 px-3 d-flex align-items-center">
                                 <i class="fas fa-circle me-2 small"></i>
                                 Financial Report
                                 <span class="badge bg-info ms-auto">Soon</span>
@@ -265,47 +219,6 @@
 
             <!-- Divider -->
             <hr class="my-3 text-secondary">
-            <h6 class="sidebar-heading d-flex justify-content-between align-items-center px-3 mt-4 mb-1 text-muted text-uppercase">
-                <span>System</span>
-            </h6>
-
-            <!-- Settings -->
-            <li class="nav-item">
-                <a class="nav-link text-white d-flex align-items-center py-2 px-3" 
-                   data-bs-toggle="collapse" 
-                   data-bs-target="#settingsSubmenu" 
-                   aria-expanded="false"
-                   role="button">
-                    <i class="fas fa-cogs me-2"></i>
-                    Settings
-                    <i class="fas fa-chevron-down ms-auto small"></i>
-                </a>
-                <div class="collapse" id="settingsSubmenu">
-                    <ul class="nav nav-pills flex-column ms-3">
-                        <li class="nav-item">
-                            <a href="#" class="nav-link text-light py-1 px-3 d-flex align-items-center">
-                                <i class="fas fa-circle me-2 small"></i>
-                                General
-                                <span class="badge bg-info ms-auto">Soon</span>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="#" class="nav-link text-light py-1 px-3 d-flex align-items-center">
-                                <i class="fas fa-circle me-2 small"></i>
-                                Users
-                                <span class="badge bg-info ms-auto">Soon</span>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="#" class="nav-link text-light py-1 px-3 d-flex align-items-center">
-                                <i class="fas fa-circle me-2 small"></i>
-                                Backup
-                                <span class="badge bg-info ms-auto">Soon</span>
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-            </li>
         </ul>
 
         <!-- Logout -->

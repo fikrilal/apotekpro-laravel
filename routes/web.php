@@ -59,12 +59,10 @@ Route::group(['prefix' => 'sales'], function () {
 // No need for placeholder routes
 
 Route::group(['prefix' => 'reports'], function () {
-    Route::get('/sales', function () { 
-        return redirect()->route('dashboard')->with('info', 'Reports module coming soon'); 
-    })->name('reports.sales');
-    Route::get('/inventory', function () { 
-        return redirect()->route('dashboard')->with('info', 'Reports module coming soon'); 
-    })->name('reports.inventory');
+    Route::get('/sales', [App\Http\Controllers\ReportController::class, 'salesReport'])->name('reports.sales');
+    Route::get('/sales/export', [App\Http\Controllers\ReportController::class, 'exportSalesReport'])->name('reports.sales.export');
+    Route::get('/inventory', [App\Http\Controllers\ReportController::class, 'inventoryReport'])->name('reports.inventory');
+    Route::get('/financial', [App\Http\Controllers\ReportController::class, 'financialReport'])->name('reports.financial');
 });
 
 // Authentication routes (Laravel Breeze)

@@ -24,56 +24,17 @@ class DashboardController extends Controller
                 'total_suppliers' => Supplier::count(),
                 'total_customers' => Customer::count(),
                 'total_drugs' => Drug::count(),
-                'active_drugs' => Drug::where('status', 'active')->count(),
-                'total_sales' => 0, // Disabled for now
+                'active_drugs' => Drug::where('Stok', '>', 0)->count(),
                 'total_purchases' => Purchase::count(),
-                'today_sales' => 0, // Disabled for now
-                'this_month_sales' => 0 // Disabled for now
             ];
 
-            // Low stock drugs (stock <= 10)
+            // Low stock drugs (stock < 10)
             $lowStockDrugs = Drug::with('supplier')
-                                ->where('Stok', '<=', 10)
-                                ->where('status', 'active')
+                                ->where('Stok', '<', 10)
                                 ->orderBy('Stok', 'asc')
-                                ->take(5)
                                 ->get();
 
-            // Recent sales (last 5) - Disabled for now due to missing sales system
-            // $recentSales = Sale::with('customer')
-            //                   ->latest()
-            //                   ->take(5)
-            //                   ->get();
-
-            // Top selling drugs (based on sales details) - Disabled for now
-            $topDrugs = Drug::with('supplier')
-                           ->where('status', 'active')
-                           ->orderBy('created_at', 'desc')
-                           ->take(5)
-                           ->get();
-
-            // Monthly sales data for chart (last 6 months) - Simplified for now
-            $monthlySales = collect(); // Empty collection for now since sales system not implemented
-            
-            // Remove sales-related queries that are causing errors
-            $recentSales = collect(); // Empty collection for now
-
-            // Supplier drug distribution
-            $supplierStats = Supplier::select('tabel_supplier.*', DB::raw('COUNT(tabel_obat.KdObat) as drug_count'))
-                                   ->leftJoin('tabel_obat', 'tabel_supplier.KdSupplier', '=', 'tabel_obat.KdSupplier')
-                                   ->groupBy('tabel_supplier.KdSupplier')
-                                   ->orderBy('drug_count', 'desc')
-                                   ->take(5)
-                                   ->get();
-
-            return view('dashboard', compact(
-                'stats',
-                'lowStockDrugs',
-                'recentSales',
-                'topDrugs',
-                'monthlySales',
-                'supplierStats'
-            ));
+            return view('dashboard', compact('stats', 'lowStockDrugs'));
             
         } catch (\Exception $e) {
             Log::error('Error loading dashboard: ' . $e->getMessage());
@@ -84,13 +45,12 @@ class DashboardController extends Controller
                 'total_customers' => 0,
                 'total_drugs' => 0,
                 'active_drugs' => 0,
-                'total_sales' => 0,
                 'total_purchases' => 0,
-                'today_sales' => 0,
-                'this_month_sales' => 0
             ];
             
-            return view('dashboard', compact('stats'))
+            $lowStockDrugs = collect(); // Empty collection
+            
+            return view('dashboard', compact('stats', 'lowStockDrugs'))
                   ->with('error', 'Some dashboard data could not be loaded');
         }
     }
@@ -106,13 +66,15 @@ class DashboardController extends Controller
                     'total_suppliers' => Supplier::count(),
                     'total_customers' => Customer::count(),
                     'total_drugs' => Drug::count(),
-                    'active_drugs' => Drug::where('status', 'active')->count(),
-                    'low_stock_count' => Drug::where('Stok', '<=', 10)->where('status', 'active')->count()
+                    'active_drugs' => Drug::where('Stok', '>', 0)->count(),
+                    'total_purchases' => Purchase::count(),
+                    'low_stock_count' => Drug::where('Stok', '<', 10)->count()
                 ],
                 'recent_activities' => [
                     'latest_drug' => Drug::latest()->first(['KdObat', 'NmObat', 'created_at']),
                     'latest_customer' => Customer::latest()->first(['KdPelanggan', 'NmPelanggan', 'created_at']),
-                    'latest_supplier' => Supplier::latest()->first(['KdSupplier', 'NmSupplier', 'created_at'])
+                    'latest_supplier' => Supplier::latest()->first(['KdSupplier', 'NmSupplier', 'created_at']),
+                    'latest_purchase' => Purchase::latest()->first(['id', 'supplier_id', 'total_amount', 'created_at'])
                 ]
             ];
 
