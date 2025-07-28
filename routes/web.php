@@ -36,6 +36,7 @@ Route::resource('customers', CustomerController::class);
 Route::resource('drugs', DrugController::class);
 Route::get('/drugs-search', [DrugController::class, 'search'])->name('drugs.search');
 Route::get('/drugs-low-stock', [DrugController::class, 'lowStock'])->name('drugs.low-stock');
+Route::get('/drugs-expired', [DrugController::class, 'expired'])->name('drugs.expired');
 
 // Future routes for sales and purchases (placeholder for now)
 Route::group(['prefix' => 'sales'], function () {

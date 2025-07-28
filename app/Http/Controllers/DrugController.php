@@ -212,4 +212,24 @@ class DrugController extends Controller
                            ->with('error', 'Error loading low stock drugs');
         }
     }
+
+    /**
+     * Get expired drugs.
+     */
+    public function expired()
+    {
+        try {
+            $drugs = Drug::with('supplier')
+                        ->active()
+                        ->expired()
+                        ->latest('TanggalKadaluarsa')
+                        ->paginate(10);
+            
+            return view('drugs.expired', compact('drugs'));
+        } catch (\Exception $e) {
+            Log::error('Error fetching expired drugs: ' . $e->getMessage());
+            return redirect()->route('drugs.index')
+                           ->with('error', 'Error loading expired drugs');
+        }
+    }
 }

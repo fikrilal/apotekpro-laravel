@@ -1,199 +1,286 @@
-<aside class="main-sidebar sidebar-dark-primary elevation-4">
-    <!-- Brand Logo -->
-    <a href="{{ route('dashboard') }}" class="brand-link">
-        <img src="{{ asset('dist/img/AdminLTELogo.png') }}" alt="ApotekPro Logo" class="brand-image img-circle elevation-3" style="opacity: .8">
-        <span class="brand-text font-weight-light">ApotekPro</span>
-    </a>
-
-    <!-- Sidebar -->
-    <div class="sidebar">
-        <!-- Sidebar user panel (optional) -->
-        <div class="user-panel mt-3 pb-3 mb-3 d-flex">
-            <div class="image">
-                <img src="{{ asset('dist/img/user2-160x160.jpg') }}" class="img-circle elevation-2" alt="User Image">
-            </div>
-            <div class="info">
-                <a href="{{ route('profile.edit') }}" class="d-block">{{ Auth::user()->name ?? 'User' }}</a>
-            </div>
+<!-- Bootstrap Sidebar -->
+<nav class="bg-dark sidebar" id="sidebarMenu" style="width: 250px;">
+    <div class="position-sticky pt-3">
+        <!-- Brand Logo -->
+        <div class="sidebar-header p-3 border-bottom border-secondary">
+            <a href="{{ route('dashboard') }}" class="d-flex align-items-center text-white text-decoration-none">
+                <img src="{{ asset('dist/img/AdminLTELogo.png') }}" alt="ApotekPro" class="rounded-circle me-2" width="32" height="32">
+                <span class="fs-5 fw-bold">ApotekPro</span>
+            </a>
         </div>
 
-        <!-- SidebarSearch Form -->
-        <div class="form-inline">
-            <div class="input-group" data-widget="sidebar-search">
-                <input class="form-control form-control-sidebar" type="search" placeholder="Search" aria-label="Search">
-                <div class="input-group-append">
-                    <button class="btn btn-sidebar">
-                        <i class="fas fa-search fa-fw"></i>
-                    </button>
+        <!-- User Panel -->
+        <div class="user-panel p-3 border-bottom border-secondary">
+            <div class="d-flex align-items-center text-white">
+                <img src="{{ asset('dist/img/user2-160x160.jpg') }}" alt="User" class="rounded-circle me-2" width="32" height="32">
+                <div class="flex-grow-1">
+                    <div class="fw-semibold">Admin User</div>
+                    <small class="text-muted">Administrator</small>
                 </div>
             </div>
         </div>
 
-        <!-- Sidebar Menu -->
-        <nav class="mt-2">
-            <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
-                <!-- Dashboard -->
-                <li class="nav-item">
-                    <a href="{{ route('dashboard') }}" class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}">
-                        <i class="nav-icon fas fa-tachometer-alt"></i>
-                        <p>Dashboard</p>
-                    </a>
-                </li>
+        <!-- Search Form -->
+        <div class="p-3 border-bottom border-secondary">
+            <div class="input-group input-group-sm">
+                <input type="search" class="form-control bg-dark border-secondary text-white" placeholder="Search menu..." aria-label="Search">
+                <button class="btn btn-outline-secondary" type="button">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+        </div>
 
-                <!-- Pharmacy Management -->
-                <li class="nav-header">PHARMACY MANAGEMENT</li>
-                
-                <!-- Drugs Management -->
-                <li class="nav-item {{ request()->routeIs('admin.drugs.*') ? 'menu-open' : '' }}">
-                    <a href="#" class="nav-link {{ request()->routeIs('admin.drugs.*') ? 'active' : '' }}">
-                        <i class="nav-icon fas fa-pills"></i>
-                        <p>
-                            Drugs Management
-                            <i class="right fas fa-angle-left"></i>
-                        </p>
-                    </a>
-                    <ul class="nav nav-treeview">
+        <!-- Navigation Menu -->
+        <ul class="nav nav-pills flex-column mb-auto">
+            <!-- Dashboard -->
+            <li class="nav-item">
+                <a href="{{ route('dashboard') }}" class="nav-link text-white {{ Request::routeIs('dashboard') ? 'active bg-primary' : '' }} d-flex align-items-center py-2 px-3">
+                    <i class="fas fa-tachometer-alt me-2"></i>
+                    Dashboard
+                </a>
+            </li>
+
+            <!-- Inventory Management -->
+            <li class="nav-item">
+                <a class="nav-link text-white d-flex align-items-center py-2 px-3 {{ Request::routeIs('drugs.*') ? 'active bg-primary' : '' }}" 
+                   data-bs-toggle="collapse" 
+                   data-bs-target="#inventorySubmenu" 
+                   aria-expanded="{{ Request::routeIs('drugs.*') ? 'true' : 'false' }}"
+                   role="button">
+                    <i class="fas fa-pills me-2"></i>
+                    Inventory
+                    <i class="fas fa-chevron-down ms-auto small"></i>
+                </a>
+                <div class="collapse {{ Request::routeIs('drugs.*') ? 'show' : '' }}" id="inventorySubmenu">
+                    <ul class="nav nav-pills flex-column ms-3">
                         <li class="nav-item">
-                            <a href="#" class="nav-link {{ request()->routeIs('admin.drugs.index') ? 'active' : '' }}">
-                                <i class="far fa-circle nav-icon"></i>
-                                <p>All Drugs</p>
+                            <a href="{{ route('drugs.index') }}" class="nav-link text-light {{ Request::routeIs('drugs.index') ? 'active bg-secondary' : '' }} py-1 px-3">
+                                <i class="fas fa-circle me-2 small"></i>
+                                All Drugs
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="#" class="nav-link {{ request()->routeIs('admin.drugs.create') ? 'active' : '' }}">
-                                <i class="far fa-circle nav-icon"></i>
-                                <p>Add Drug</p>
+                            <a href="{{ route('drugs.create') }}" class="nav-link text-light {{ Request::routeIs('drugs.create') ? 'active bg-secondary' : '' }} py-1 px-3">
+                                <i class="fas fa-circle me-2 small"></i>
+                                Add Drug
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="#" class="nav-link">
-                                <i class="far fa-circle nav-icon"></i>
-                                <p>Expired Drugs</p>
+                            <a href="{{ route('drugs.low-stock') }}" class="nav-link text-light {{ Request::routeIs('drugs.low-stock') ? 'active bg-secondary' : '' }} py-1 px-3 d-flex align-items-center">
+                                <i class="fas fa-circle me-2 small"></i>
+                                Low Stock
+                                @php
+                                    $lowStockCount = \App\Models\Drug::active()->lowStock(10)->count();
+                                @endphp
+                                @if($lowStockCount > 0)
+                                    <span class="badge bg-warning text-dark ms-auto">{{ $lowStockCount }}</span>
+                                @endif
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{{ route('drugs.expired') }}" class="nav-link text-light {{ Request::routeIs('drugs.expired') ? 'active bg-secondary' : '' }} py-1 px-3 d-flex align-items-center">
+                                <i class="fas fa-circle me-2 small"></i>
+                                Expired Drugs
+                                @php
+                                    $expiredCount = \App\Models\Drug::active()->expired()->count();
+                                @endphp
+                                @if($expiredCount > 0)
+                                    <span class="badge bg-danger ms-auto">{{ $expiredCount }}</span>
+                                @endif
                             </a>
                         </li>
                     </ul>
-                </li>
+                </div>
+            </li>
 
-                <!-- Sales Management -->
-                <li class="nav-item {{ request()->routeIs('admin.sales.*') ? 'menu-open' : '' }}">
-                    <a href="#" class="nav-link {{ request()->routeIs('admin.sales.*') ? 'active' : '' }}">
-                        <i class="nav-icon fas fa-cash-register"></i>
-                        <p>
-                            Sales Management
-                            <i class="right fas fa-angle-left"></i>
-                        </p>
-                    </a>
-                    <ul class="nav nav-treeview">
+            <!-- Suppliers Management -->
+            <li class="nav-item">
+                <a class="nav-link text-white d-flex align-items-center py-2 px-3 {{ Request::routeIs('suppliers.*') ? 'active bg-primary' : '' }}" 
+                   data-bs-toggle="collapse" 
+                   data-bs-target="#suppliersSubmenu" 
+                   aria-expanded="{{ Request::routeIs('suppliers.*') ? 'true' : 'false' }}"
+                   role="button">
+                    <i class="fas fa-truck me-2"></i>
+                    Suppliers
+                    <i class="fas fa-chevron-down ms-auto small"></i>
+                </a>
+                <div class="collapse {{ Request::routeIs('suppliers.*') ? 'show' : '' }}" id="suppliersSubmenu">
+                    <ul class="nav nav-pills flex-column ms-3">
                         <li class="nav-item">
-                            <a href="#" class="nav-link {{ request()->routeIs('admin.sales.index') ? 'active' : '' }}">
-                                <i class="far fa-circle nav-icon"></i>
-                                <p>All Sales</p>
+                            <a href="{{ route('suppliers.index') }}" class="nav-link text-light {{ Request::routeIs('suppliers.index') ? 'active bg-secondary' : '' }} py-1 px-3">
+                                <i class="fas fa-circle me-2 small"></i>
+                                All Suppliers
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="#" class="nav-link {{ request()->routeIs('admin.sales.create') ? 'active' : '' }}">
-                                <i class="far fa-circle nav-icon"></i>
-                                <p>New Sale</p>
-                            </a>
-                        </li>
-                    </ul>
-                </li>
-
-                <!-- Purchase Management -->
-                <li class="nav-item {{ request()->routeIs('admin.purchases.*') ? 'menu-open' : '' }}">
-                    <a href="#" class="nav-link {{ request()->routeIs('admin.purchases.*') ? 'active' : '' }}">
-                        <i class="nav-icon fas fa-shopping-cart"></i>
-                        <p>
-                            Purchase Management
-                            <i class="right fas fa-angle-left"></i>
-                        </p>
-                    </a>
-                    <ul class="nav nav-treeview">
-                        <li class="nav-item">
-                            <a href="#" class="nav-link {{ request()->routeIs('admin.purchases.index') ? 'active' : '' }}">
-                                <i class="far fa-circle nav-icon"></i>
-                                <p>All Purchases</p>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="#" class="nav-link {{ request()->routeIs('admin.purchases.create') ? 'active' : '' }}">
-                                <i class="far fa-circle nav-icon"></i>
-                                <p>New Purchase</p>
+                            <a href="{{ route('suppliers.create') }}" class="nav-link text-light {{ Request::routeIs('suppliers.create') ? 'active bg-secondary' : '' }} py-1 px-3">
+                                <i class="fas fa-circle me-2 small"></i>
+                                Add Supplier
                             </a>
                         </li>
                     </ul>
-                </li>
+                </div>
+            </li>
 
-                <!-- User Management -->
-                <li class="nav-header">USER MANAGEMENT</li>
-                
-                <!-- Customers -->
-                <li class="nav-item">
-                    <a href="#" class="nav-link {{ request()->routeIs('admin.customers.*') ? 'active' : '' }}">
-                        <i class="nav-icon fas fa-users"></i>
-                        <p>Customers</p>
-                    </a>
-                </li>
-
-                <!-- Suppliers -->
-                <li class="nav-item">
-                    <a href="#" class="nav-link {{ request()->routeIs('admin.suppliers.*') ? 'active' : '' }}">
-                        <i class="nav-icon fas fa-truck"></i>
-                        <p>Suppliers</p>
-                    </a>
-                </li>
-
-                <!-- Pharmacists -->
-                <li class="nav-item">
-                    <a href="#" class="nav-link {{ request()->routeIs('admin.pharmacists.*') ? 'active' : '' }}">
-                        <i class="nav-icon fas fa-user-md"></i>
-                        <p>Pharmacists</p>
-                    </a>
-                </li>
-
-                <!-- Reports -->
-                <li class="nav-header">REPORTS & ANALYTICS</li>
-                
-                <li class="nav-item {{ request()->routeIs('admin.reports.*') ? 'menu-open' : '' }}">
-                    <a href="#" class="nav-link {{ request()->routeIs('admin.reports.*') ? 'active' : '' }}">
-                        <i class="nav-icon fas fa-chart-bar"></i>
-                        <p>
-                            Reports
-                            <i class="right fas fa-angle-left"></i>
-                        </p>
-                    </a>
-                    <ul class="nav nav-treeview">
+            <!-- Customers Management -->
+            <li class="nav-item">
+                <a class="nav-link text-white d-flex align-items-center py-2 px-3 {{ Request::routeIs('customers.*') ? 'active bg-primary' : '' }}" 
+                   data-bs-toggle="collapse" 
+                   data-bs-target="#customersSubmenu" 
+                   aria-expanded="{{ Request::routeIs('customers.*') ? 'true' : 'false' }}"
+                   role="button">
+                    <i class="fas fa-users me-2"></i>
+                    Customers
+                    <i class="fas fa-chevron-down ms-auto small"></i>
+                </a>
+                <div class="collapse {{ Request::routeIs('customers.*') ? 'show' : '' }}" id="customersSubmenu">
+                    <ul class="nav nav-pills flex-column ms-3">
                         <li class="nav-item">
-                            <a href="#" class="nav-link {{ request()->routeIs('admin.reports.sales') ? 'active' : '' }}">
-                                <i class="far fa-circle nav-icon"></i>
-                                <p>Sales Report</p>
+                            <a href="{{ route('customers.index') }}" class="nav-link text-light {{ Request::routeIs('customers.index') ? 'active bg-secondary' : '' }} py-1 px-3">
+                                <i class="fas fa-circle me-2 small"></i>
+                                All Customers
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="#" class="nav-link {{ request()->routeIs('admin.reports.inventory') ? 'active' : '' }}">
-                                <i class="far fa-circle nav-icon"></i>
-                                <p>Inventory Report</p>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="#" class="nav-link {{ request()->routeIs('admin.reports.expiry') ? 'active' : '' }}">
-                                <i class="far fa-circle nav-icon"></i>
-                                <p>Expiry Alert</p>
+                            <a href="{{ route('customers.create') }}" class="nav-link text-light {{ Request::routeIs('customers.create') ? 'active bg-secondary' : '' }} py-1 px-3">
+                                <i class="fas fa-circle me-2 small"></i>
+                                Add Customer
                             </a>
                         </li>
                     </ul>
-                </li>
+                </div>
+            </li>
 
-                <!-- Settings -->
-                <li class="nav-header">SETTINGS</li>
-                
-                <li class="nav-item">
-                    <a href="{{ route('profile.edit') }}" class="nav-link {{ request()->routeIs('profile.*') ? 'active' : '' }}">
-                        <i class="nav-icon fas fa-cog"></i>
-                        <p>Profile Settings</p>
-                    </a>
-                </li>
-            </ul>
-        </nav>
+            <!-- Sales Management -->
+            <li class="nav-item">
+                <a class="nav-link text-white d-flex align-items-center py-2 px-3" 
+                   data-bs-toggle="collapse" 
+                   data-bs-target="#salesSubmenu" 
+                   aria-expanded="false"
+                   role="button">
+                    <i class="fas fa-cash-register me-2"></i>
+                    Sales
+                    <i class="fas fa-chevron-down ms-auto small"></i>
+                </a>
+                <div class="collapse" id="salesSubmenu">
+                    <ul class="nav nav-pills flex-column ms-3">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link text-light py-1 px-3 d-flex align-items-center">
+                                <i class="fas fa-circle me-2 small"></i>
+                                New Sale
+                                <span class="badge bg-info ms-auto">Soon</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" class="nav-link text-light py-1 px-3 d-flex align-items-center">
+                                <i class="fas fa-circle me-2 small"></i>
+                                Sales History
+                                <span class="badge bg-info ms-auto">Soon</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" class="nav-link text-light py-1 px-3 d-flex align-items-center">
+                                <i class="fas fa-circle me-2 small"></i>
+                                Daily Report
+                                <span class="badge bg-info ms-auto">Soon</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+
+            <!-- Reports -->
+            <li class="nav-item">
+                <a class="nav-link text-white d-flex align-items-center py-2 px-3" 
+                   data-bs-toggle="collapse" 
+                   data-bs-target="#reportsSubmenu" 
+                   aria-expanded="false"
+                   role="button">
+                    <i class="fas fa-chart-pie me-2"></i>
+                    Reports
+                    <i class="fas fa-chevron-down ms-auto small"></i>
+                </a>
+                <div class="collapse" id="reportsSubmenu">
+                    <ul class="nav nav-pills flex-column ms-3">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link text-light py-1 px-3 d-flex align-items-center">
+                                <i class="fas fa-circle me-2 small"></i>
+                                Sales Report
+                                <span class="badge bg-info ms-auto">Soon</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" class="nav-link text-light py-1 px-3 d-flex align-items-center">
+                                <i class="fas fa-circle me-2 small"></i>
+                                Inventory Report
+                                <span class="badge bg-info ms-auto">Soon</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" class="nav-link text-light py-1 px-3 d-flex align-items-center">
+                                <i class="fas fa-circle me-2 small"></i>
+                                Financial Report
+                                <span class="badge bg-info ms-auto">Soon</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+
+            <!-- Divider -->
+            <hr class="my-3 text-secondary">
+            <h6 class="sidebar-heading d-flex justify-content-between align-items-center px-3 mt-4 mb-1 text-muted text-uppercase">
+                <span>System</span>
+            </h6>
+
+            <!-- Settings -->
+            <li class="nav-item">
+                <a class="nav-link text-white d-flex align-items-center py-2 px-3" 
+                   data-bs-toggle="collapse" 
+                   data-bs-target="#settingsSubmenu" 
+                   aria-expanded="false"
+                   role="button">
+                    <i class="fas fa-cogs me-2"></i>
+                    Settings
+                    <i class="fas fa-chevron-down ms-auto small"></i>
+                </a>
+                <div class="collapse" id="settingsSubmenu">
+                    <ul class="nav nav-pills flex-column ms-3">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link text-light py-1 px-3 d-flex align-items-center">
+                                <i class="fas fa-circle me-2 small"></i>
+                                General
+                                <span class="badge bg-info ms-auto">Soon</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" class="nav-link text-light py-1 px-3 d-flex align-items-center">
+                                <i class="fas fa-circle me-2 small"></i>
+                                Users
+                                <span class="badge bg-info ms-auto">Soon</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" class="nav-link text-light py-1 px-3 d-flex align-items-center">
+                                <i class="fas fa-circle me-2 small"></i>
+                                Backup
+                                <span class="badge bg-info ms-auto">Soon</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+        </ul>
+
+        <!-- Logout -->
+        <div class="border-top border-secondary pt-3 mt-3">
+            <div class="nav-item">
+                <a href="#" class="nav-link text-white d-flex align-items-center py-2 px-3" 
+                   onclick="event.preventDefault(); if(confirm('Are you sure you want to logout?')) { alert('Logout functionality will be implemented with authentication system'); }">
+                    <i class="fas fa-sign-out-alt me-2"></i>
+                    Logout
+                </a>
+            </div>
+        </div>
     </div>
-</aside>
+</nav>

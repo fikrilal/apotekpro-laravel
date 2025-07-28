@@ -42,8 +42,9 @@ class Drug extends Model
         'Stok',
         'KdSupplier',
         'status',
+        'TanggalKadaluarsa',
     ];
-    
+
     /**
      * The attributes that should be cast.
      */
@@ -51,9 +52,8 @@ class Drug extends Model
         'HargaBeli' => 'decimal:2',
         'HargaJual' => 'decimal:2',
         'Stok' => 'integer',
-    ];
-    
-    /**
+        'TanggalKadaluarsa' => 'date',
+    ];    /**
      * Get the supplier that supplies this drug.
      */
     public function supplier()
@@ -91,5 +91,21 @@ class Drug extends Model
     public function scopeLowStock($query, $threshold = 10)
     {
         return $query->where('Stok', '<=', $threshold);
+    }
+
+    /**
+     * Scope a query to only include expired drugs.
+     */
+    public function scopeExpired($query)
+    {
+        return $query->where('TanggalKadaluarsa', '<', now());
+    }
+
+    /**
+     * Scope a query to only include drugs expiring soon (within 30 days).
+     */
+    public function scopeExpiringSoon($query, $days = 30)
+    {
+        return $query->whereBetween('TanggalKadaluarsa', [now(), now()->addDays($days)]);
     }
 }

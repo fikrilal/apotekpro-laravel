@@ -1,118 +1,170 @@
-<nav class="main-header navbar navbar-expand navbar-white navbar-light">
-    <!-- Left navbar links -->
-    <ul class="navbar-nav">
-        <li class="nav-item">
-            <a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a>
-        </li>
-        <li class="nav-item d-none d-sm-inline-block">
-            <a href="{{ route('dashboard') }}" class="nav-link">Home</a>
-        </li>
-    </ul>
+<!-- Bootstrap Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm top-navbar">
+    <div class="container-fluid">
+        <!-- Brand/Logo for mobile -->
+        <a class="navbar-brand d-md-none" href="{{ route('dashboard') }}">
+            <img src="{{ asset('dist/img/AdminLTELogo.png') }}" alt="ApotekPro" width="24" height="24" class="me-2">
+            ApotekPro
+        </a>
 
-    <!-- Right navbar links -->
-    <ul class="navbar-nav ml-auto">
-        <!-- Navbar Search -->
-        <li class="nav-item">
-            <a class="nav-link" data-widget="navbar-search" href="#" role="button">
-                <i class="fas fa-search"></i>
-            </a>
-            <div class="navbar-search-block">
-                <form class="form-inline">
-                    <div class="input-group input-group-sm">
-                        <input class="form-control form-control-navbar" type="search" placeholder="Search" aria-label="Search">
-                        <div class="input-group-append">
-                            <button class="btn btn-navbar" type="submit">
-                                <i class="fas fa-search"></i>
-                            </button>
-                            <button class="btn btn-navbar" type="button" data-widget="navbar-search">
-                                <i class="fas fa-times"></i>
-                            </button>
-                        </div>
-                    </div>
-                </form>
-            </div>
-        </li>
+        <!-- Mobile sidebar toggle -->
+        <button class="navbar-toggler border-0 d-md-none" type="button" id="sidebarToggle" aria-label="Toggle sidebar">
+            <span class="navbar-toggler-icon"></span>
+        </button>
 
-        <!-- Messages Dropdown Menu -->
-        <li class="nav-item dropdown">
-            <a class="nav-link" data-toggle="dropdown" href="#">
-                <i class="far fa-comments"></i>
-                <span class="badge badge-danger navbar-badge">3</span>
-            </a>
-            <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
-                <a href="#" class="dropdown-item">
-                    <!-- Message Start -->
-                    <div class="media">
-                        <img src="{{ asset('dist/img/user1-128x128.jpg') }}" alt="User Avatar" class="img-size-50 mr-3 img-circle">
-                        <div class="media-body">
-                            <h3 class="dropdown-item-title">
-                                Admin User
-                                <span class="float-right text-sm text-danger"><i class="fas fa-star"></i></span>
-                            </h3>
-                            <p class="text-sm">System notification message...</p>
-                            <p class="text-sm text-muted"><i class="far fa-clock mr-1"></i> 4 Hours Ago</p>
-                        </div>
-                    </div>
-                    <!-- Message End -->
+        <!-- Quick navigation links -->
+        <ul class="navbar-nav me-auto d-none d-sm-flex">
+            <li class="nav-item">
+                <a href="{{ route('dashboard') }}" class="nav-link">
+                    <i class="fas fa-home me-1"></i>Home
                 </a>
-                <div class="dropdown-divider"></div>
-                <a href="#" class="dropdown-item dropdown-footer">See All Messages</a>
-            </div>
-        </li>
+            </li>
+            <li class="nav-item">
+                <a href="{{ route('drugs.index') }}" class="nav-link">
+                    <i class="fas fa-pills me-1"></i>Inventory
+                </a>
+            </li>
+        </ul>
 
-        <!-- Notifications Dropdown Menu -->
-        <li class="nav-item dropdown">
-            <a class="nav-link" data-toggle="dropdown" href="#">
-                <i class="far fa-bell"></i>
-                <span class="badge badge-warning navbar-badge">15</span>
-            </a>
-            <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
-                <span class="dropdown-item dropdown-header">15 Notifications</span>
-                <div class="dropdown-divider"></div>
-                <a href="#" class="dropdown-item">
-                    <i class="fas fa-envelope mr-2"></i> 4 new messages
-                    <span class="float-right text-muted text-sm">3 mins</span>
+        <!-- Right side navbar -->
+        <ul class="navbar-nav ms-auto">
+            <!-- Quick Add Dropdown -->
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="quickAddDropdown" role="button" 
+                   data-bs-toggle="dropdown" aria-expanded="false" title="Quick Add">
+                    <i class="fas fa-plus"></i>
+                    <span class="d-none d-lg-inline ms-1">Quick Add</span>
                 </a>
-                <div class="dropdown-divider"></div>
-                <a href="#" class="dropdown-item">
-                    <i class="fas fa-users mr-2"></i> 8 friend requests
-                    <span class="float-right text-muted text-sm">12 hours</span>
-                </a>
-                <div class="dropdown-divider"></div>
-                <a href="#" class="dropdown-item">
-                    <i class="fas fa-file mr-2"></i> 3 new reports
-                    <span class="float-right text-muted text-sm">2 days</span>
-                </a>
-                <div class="dropdown-divider"></div>
-                <a href="#" class="dropdown-item dropdown-footer">See All Notifications</a>
-            </div>
-        </li>
+                <ul class="dropdown-menu dropdown-menu-end">
+                    <li><h6 class="dropdown-header">Quick Add</h6></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li>
+                        <a class="dropdown-item" href="{{ route('drugs.create') }}">
+                            <i class="fas fa-pills me-2 text-primary"></i>Add Drug
+                        </a>
+                    </li>
+                    <li>
+                        <a class="dropdown-item" href="{{ route('suppliers.create') }}">
+                            <i class="fas fa-truck me-2 text-success"></i>Add Supplier
+                        </a>
+                    </li>
+                    <li>
+                        <a class="dropdown-item" href="{{ route('customers.create') }}">
+                            <i class="fas fa-users me-2 text-info"></i>Add Customer
+                        </a>
+                    </li>
+                </ul>
+            </li>
 
-        <!-- User Menu -->
-        <li class="nav-item dropdown">
-            <a class="nav-link" data-toggle="dropdown" href="#">
-                <img src="{{ asset('dist/img/user2-160x160.jpg') }}" class="img-circle elevation-2" alt="User Image" style="width: 25px; height: 25px;">
-            </a>
-            <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
-                <span class="dropdown-item dropdown-header">{{ Auth::user()->name ?? 'User' }}</span>
-                <div class="dropdown-divider"></div>
-                <a href="{{ route('profile.edit') }}" class="dropdown-item">
-                    <i class="fas fa-user mr-2"></i> Profile
+            <!-- Notifications Dropdown -->
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle position-relative" href="#" id="notificationsDropdown" 
+                   role="button" data-bs-toggle="dropdown" aria-expanded="false" title="Notifications">
+                    <i class="far fa-bell"></i>
+                    @php
+                        $lowStockCount = \App\Models\Drug::active()->lowStock(10)->count();
+                        $expiredCount = \App\Models\Drug::active()->expired()->count();
+                        $totalNotifications = $lowStockCount + $expiredCount;
+                    @endphp
+                    @if($totalNotifications > 0)
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-warning text-dark">
+                            {{ $totalNotifications }}
+                        </span>
+                    @endif
                 </a>
-                <div class="dropdown-divider"></div>
-                <form method="POST" action="{{ route('logout') }}" class="dropdown-item">
-                    @csrf
-                    <button type="submit" class="btn btn-link p-0 m-0 text-left" style="color: inherit; text-decoration: none;">
-                        <i class="fas fa-sign-out-alt mr-2"></i> Logout
-                    </button>
-                </form>
-            </div>
-        </li>
+                <ul class="dropdown-menu dropdown-menu-end" style="min-width: 300px;">
+                    <li><h6 class="dropdown-header">{{ $totalNotifications }} Notifications</h6></li>
+                    <li><hr class="dropdown-divider"></li>
+                    @if($lowStockCount > 0)
+                        <li>
+                            <a class="dropdown-item d-flex justify-content-between align-items-center" 
+                               href="{{ route('drugs.low-stock') }}">
+                                <div>
+                                    <i class="fas fa-exclamation-triangle text-warning me-2"></i>
+                                    Low stock alert
+                                </div>
+                                <span class="badge bg-warning text-dark">{{ $lowStockCount }}</span>
+                            </a>
+                        </li>
+                    @endif
+                    @if($expiredCount > 0)
+                        <li>
+                            <a class="dropdown-item d-flex justify-content-between align-items-center" 
+                               href="{{ route('drugs.expired') }}">
+                                <div>
+                                    <i class="fas fa-calendar-times text-danger me-2"></i>
+                                    Expired drugs
+                                </div>
+                                <span class="badge bg-danger">{{ $expiredCount }}</span>
+                            </a>
+                        </li>
+                    @endif
+                    @if($totalNotifications === 0)
+                        <li>
+                            <a class="dropdown-item" href="#">
+                                <i class="fas fa-check text-success me-2"></i>All clear!
+                            </a>
+                        </li>
+                    @endif
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item text-center" href="#">View All</a></li>
+                </ul>
+            </li>
 
-        <li class="nav-item">
-            <a class="nav-link" data-widget="fullscreen" href="#" role="button">
-                <i class="fas fa-expand-arrows-alt"></i>
-            </a>
-        </li>
-    </ul>
+            <!-- User Menu -->
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="userDropdown" 
+                   role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    <img src="{{ asset('dist/img/user2-160x160.jpg') }}" alt="User" 
+                         class="rounded-circle me-2" width="24" height="24">
+                    <span class="d-none d-lg-inline">Admin</span>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end">
+                    <li>
+                        <h6 class="dropdown-header d-flex justify-content-between align-items-center">
+                            <strong>Admin User</strong>
+                            <span class="badge bg-success">Online</span>
+                        </h6>
+                    </li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li>
+                        <a class="dropdown-item" href="#">
+                            <i class="fas fa-user me-2"></i>Profile
+                        </a>
+                    </li>
+                    <li>
+                        <a class="dropdown-item" href="#">
+                            <i class="fas fa-cogs me-2"></i>Settings
+                        </a>
+                    </li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li>
+                        <a class="dropdown-item text-danger" href="#" 
+                           onclick="event.preventDefault(); if(confirm('Are you sure you want to logout?')) { alert('Logout functionality will be implemented with authentication system'); }">
+                            <i class="fas fa-sign-out-alt me-2"></i>Logout
+                        </a>
+                    </li>
+                </ul>
+            </li>
+
+            <!-- Fullscreen Toggle -->
+            <li class="nav-item">
+                <button class="btn btn-link nav-link border-0" onclick="toggleFullscreen()" title="Toggle Fullscreen">
+                    <i class="fas fa-expand-arrows-alt"></i>
+                </button>
+            </li>
+        </ul>
+    </div>
 </nav>
+
+<script>
+    function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen();
+        } else {
+            if (document.exitFullscreen) {
+                document.exitFullscreen();
+            }
+        }
+    }
+</script>
