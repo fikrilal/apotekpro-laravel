@@ -24,6 +24,11 @@
                     <i class="fas fa-pills me-1"></i>Inventory
                 </a>
             </li>
+            <li class="nav-item">
+                <a href="{{ route('purchases.index') }}" class="nav-link">
+                    <i class="fas fa-shopping-cart me-1"></i>Purchases
+                </a>
+            </li>
         </ul>
 
         <!-- Right side navbar -->
@@ -46,6 +51,11 @@
                     <li>
                         <a class="dropdown-item" href="{{ route('suppliers.create') }}">
                             <i class="fas fa-truck me-2 text-success"></i>Add Supplier
+                        </a>
+                    </li>
+                    <li>
+                        <a class="dropdown-item" href="{{ route('purchases.create') }}">
+                            <i class="fas fa-shopping-cart me-2 text-warning"></i>New Purchase Order
                         </a>
                     </li>
                     <li>

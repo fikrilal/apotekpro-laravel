@@ -151,6 +151,42 @@
                 </div>
             </li>
 
+            <!-- Purchase Management -->
+            <li class="nav-item">
+                <a class="nav-link text-white d-flex align-items-center py-2 px-3 {{ Request::routeIs('purchases.*') ? 'active bg-primary' : '' }}" 
+                   data-bs-toggle="collapse" 
+                   data-bs-target="#purchasesSubmenu" 
+                   aria-expanded="{{ Request::routeIs('purchases.*') ? 'true' : 'false' }}"
+                   role="button">
+                    <i class="fas fa-shopping-cart me-2"></i>
+                    Purchases
+                    <i class="fas fa-chevron-down ms-auto small"></i>
+                </a>
+                <div class="collapse {{ Request::routeIs('purchases.*') ? 'show' : '' }}" id="purchasesSubmenu">
+                    <ul class="nav nav-pills flex-column ms-3">
+                        <li class="nav-item">
+                            <a href="{{ route('purchases.index') }}" class="nav-link text-light {{ Request::routeIs('purchases.index') ? 'active bg-secondary' : '' }} py-1 px-3">
+                                <i class="fas fa-circle me-2 small"></i>
+                                All Purchase Orders
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{{ route('purchases.create') }}" class="nav-link text-light {{ Request::routeIs('purchases.create') ? 'active bg-secondary' : '' }} py-1 px-3">
+                                <i class="fas fa-circle me-2 small"></i>
+                                New Purchase Order
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" class="nav-link text-light py-1 px-3 d-flex align-items-center">
+                                <i class="fas fa-circle me-2 small"></i>
+                                Purchase Analytics
+                                <span class="badge bg-info ms-auto">Soon</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+
             <!-- Sales Management -->
             <li class="nav-item">
                 <a class="nav-link text-white d-flex align-items-center py-2 px-3" 

@@ -25,12 +25,10 @@ class DashboardController extends Controller
                 'total_customers' => Customer::count(),
                 'total_drugs' => Drug::count(),
                 'active_drugs' => Drug::where('status', 'active')->count(),
-                'total_sales' => Sale::count(),
+                'total_sales' => 0, // Disabled for now
                 'total_purchases' => Purchase::count(),
-                'today_sales' => Sale::whereDate('created_at', today())->count(),
-                'this_month_sales' => Sale::whereMonth('created_at', now()->month)
-                                         ->whereYear('created_at', now()->year)
-                                         ->count()
+                'today_sales' => 0, // Disabled for now
+                'this_month_sales' => 0 // Disabled for now
             ];
 
             // Low stock drugs (stock <= 10)
@@ -41,32 +39,24 @@ class DashboardController extends Controller
                                 ->take(5)
                                 ->get();
 
-            // Recent sales (last 5)
-            $recentSales = Sale::with('customer')
-                              ->latest()
-                              ->take(5)
-                              ->get();
+            // Recent sales (last 5) - Disabled for now due to missing sales system
+            // $recentSales = Sale::with('customer')
+            //                   ->latest()
+            //                   ->take(5)
+            //                   ->get();
 
-            // Top selling drugs (based on sales details)
-            $topDrugs = Drug::select('tabel_obat.*', DB::raw('COALESCE(SUM(penjualan_detail.Jumlah), 0) as total_sold'))
-                           ->leftJoin('penjualan_detail', 'tabel_obat.KdObat', '=', 'penjualan_detail.KdObat')
-                           ->groupBy('tabel_obat.KdObat')
-                           ->orderBy('total_sold', 'desc')
+            // Top selling drugs (based on sales details) - Disabled for now
+            $topDrugs = Drug::with('supplier')
+                           ->where('status', 'active')
+                           ->orderBy('created_at', 'desc')
                            ->take(5)
                            ->get();
 
-            // Monthly sales data for chart (last 6 months)
-            $monthlySales = Sale::select(
-                                DB::raw('MONTH(TglPenjualan) as month'),
-                                DB::raw('YEAR(TglPenjualan) as year'),
-                                DB::raw('COUNT(*) as total_sales'),
-                                DB::raw('SUM(TotalHarga) as total_revenue')
-                            )
-                            ->where('TglPenjualan', '>=', now()->subMonths(6))
-                            ->groupBy('year', 'month')
-                            ->orderBy('year', 'asc')
-                            ->orderBy('month', 'asc')
-                            ->get();
+            // Monthly sales data for chart (last 6 months) - Simplified for now
+            $monthlySales = collect(); // Empty collection for now since sales system not implemented
+            
+            // Remove sales-related queries that are causing errors
+            $recentSales = collect(); // Empty collection for now
 
             // Supplier drug distribution
             $supplierStats = Supplier::select('tabel_supplier.*', DB::raw('COUNT(tabel_obat.KdObat) as drug_count'))

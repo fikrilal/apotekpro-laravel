@@ -5,6 +5,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\DrugController;
+use App\Http\Controllers\PurchaseController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -38,6 +39,12 @@ Route::get('/drugs-search', [DrugController::class, 'search'])->name('drugs.sear
 Route::get('/drugs-low-stock', [DrugController::class, 'lowStock'])->name('drugs.low-stock');
 Route::get('/drugs-expired', [DrugController::class, 'expired'])->name('drugs.expired');
 
+// Purchase Routes
+Route::resource('purchases', PurchaseController::class);
+Route::get('/purchases/{id}/receipt', [PurchaseController::class, 'receipt'])->name('purchases.receipt');
+Route::get('/purchases-search-drugs', [PurchaseController::class, 'searchDrugs'])->name('purchases.search-drugs');
+Route::get('/purchases-statistics', [PurchaseController::class, 'statistics'])->name('purchases.statistics');
+
 // Future routes for sales and purchases (placeholder for now)
 Route::group(['prefix' => 'sales'], function () {
     Route::get('/', function () { 
@@ -48,14 +55,8 @@ Route::group(['prefix' => 'sales'], function () {
     })->name('sales.create');
 });
 
-Route::group(['prefix' => 'purchases'], function () {
-    Route::get('/', function () { 
-        return redirect()->route('dashboard')->with('info', 'Purchase module coming soon'); 
-    })->name('purchases.index');
-    Route::get('/create', function () { 
-        return redirect()->route('dashboard')->with('info', 'Purchase module coming soon'); 
-    })->name('purchases.create');
-});
+// Purchase routes are already defined above with Route::resource('purchases', PurchaseController::class)
+// No need for placeholder routes
 
 Route::group(['prefix' => 'reports'], function () {
     Route::get('/sales', function () { 
