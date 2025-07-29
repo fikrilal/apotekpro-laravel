@@ -43,4 +43,12 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
     ];
+    
+    /**
+     * Get the cart items for this user.
+     */
+    public function cartItems()
+    {
+        return $this->hasMany(Cart::class);
+    }
 }

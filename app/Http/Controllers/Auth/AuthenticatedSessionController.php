@@ -29,7 +29,25 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(RouteServiceProvider::HOME);
+        // Role-based redirect after login
+        $user = Auth::user();
+        $intendedUrl = $request->session()->get('url.intended');
+        
+        // If there's an intended URL, go there first
+        if ($intendedUrl) {
+            return redirect()->intended();
+        }
+        
+        // Otherwise, redirect based on role
+        switch ($user->role) {
+            case 'admin':
+            case 'pharmacist':
+                return redirect()->route('dashboard');
+            case 'customer':
+                return redirect()->route('customer.dashboard');
+            default:
+                return redirect()->route('customer.catalog.index');
+        }
     }
 
     /**

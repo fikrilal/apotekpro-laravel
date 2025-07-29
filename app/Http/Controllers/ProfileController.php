@@ -16,8 +16,18 @@ class ProfileController extends Controller
      */
     public function edit(Request $request): View
     {
+        $user = $request->user();
+        
+        // Return role-based profile view
+        if ($user->role === 'customer') {
+            return view('customer.profile.edit', [
+                'user' => $user,
+            ]);
+        }
+        
+        // Default admin/pharmacist profile view
         return view('profile.edit', [
-            'user' => $request->user(),
+            'user' => $user,
         ]);
     }
 

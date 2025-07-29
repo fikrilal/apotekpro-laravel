@@ -6,6 +6,10 @@ use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\DrugController;
 use App\Http\Controllers\PurchaseController;
+use App\Http\Controllers\Customer\CatalogController;
+use App\Http\Controllers\Customer\CartController;
+use App\Http\Controllers\Customer\OrderController;
+use App\Http\Controllers\Customer\DashboardController as CustomerDashboardController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -19,14 +23,13 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-// Public routes (login page)
+// Public routes (homepage redirects to catalog)
 Route::get('/', function() {
-    return redirect()->route('login');
+    return redirect()->route('customer.catalog.index');
 });
 
-// Protected routes - require authentication
-Route::middleware('auth')->group(function () {
-    // Dashboard Routes
+// Admin routes - protected by auth and role-based redirect middleware
+Route::middleware(['auth', 'role.redirect'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/dashboard/data', [DashboardController::class, 'data'])->name('dashboard.data');
     Route::get('/health', [DashboardController::class, 'health'])->name('health');
@@ -80,6 +83,36 @@ Route::middleware('auth')->group(function () {
         Route::get('/sales/export', [App\Http\Controllers\ReportController::class, 'exportSalesReport'])->name('reports.sales.export');
         Route::get('/inventory', [App\Http\Controllers\ReportController::class, 'inventoryReport'])->name('reports.inventory');
         Route::get('/financial', [App\Http\Controllers\ReportController::class, 'financialReport'])->name('reports.financial');
+    });
+});
+
+// Customer Routes (Public and Authenticated)
+Route::group(['prefix' => 'catalog', 'as' => 'customer.catalog.'], function () {
+    Route::get('/', [CatalogController::class, 'index'])->name('index');
+    Route::get('/{id}', [CatalogController::class, 'show'])->name('show');
+});
+
+// Customer Cart and Order Routes (Require Authentication)
+Route::middleware('auth')->group(function () {
+    // Customer Dashboard
+    Route::get('/customer/dashboard', [CustomerDashboardController::class, 'index'])->name('customer.dashboard');
+    
+    // Shopping Cart Routes
+    Route::group(['prefix' => 'cart', 'as' => 'customer.cart.'], function () {
+        Route::get('/', [CartController::class, 'index'])->name('index');
+        Route::post('/add', [CartController::class, 'add'])->name('add');
+        Route::put('/{id}', [CartController::class, 'update'])->name('update');
+        Route::delete('/{id}', [CartController::class, 'remove'])->name('remove');
+        Route::delete('/', [CartController::class, 'clear'])->name('clear');
+        Route::get('/count', [CartController::class, 'count'])->name('count');
+    });
+    
+    // Order Routes
+    Route::group(['prefix' => 'orders', 'as' => 'customer.orders.'], function () {
+        Route::get('/', [OrderController::class, 'index'])->name('index');
+        Route::get('/checkout', [OrderController::class, 'checkout'])->name('checkout');
+        Route::post('/checkout', [OrderController::class, 'store'])->name('store');
+        Route::get('/{orderNumber}', [OrderController::class, 'show'])->name('show');
     });
 });
 

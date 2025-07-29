@@ -8,6 +8,26 @@
             </a>
         </div>
 
+        <!-- User Panel -->
+        <div class="user-panel p-3 border-bottom border-secondary">
+            <div class="d-flex align-items-center text-white">
+                <div class="flex-grow-1">
+                    <div class="fw-semibold">{{ Auth::user()->name ?? 'User' }}</div>
+                    <small class="text-muted">
+                        @if(Auth::user()->role === 'admin')
+                            Administrator
+                        @elseif(Auth::user()->role === 'pharmacist')
+                            Pharmacist
+                        @elseif(Auth::user()->role === 'customer')
+                            Customer
+                        @else
+                            User
+                        @endif
+                    </small>
+                </div>
+            </div>
+        </div>
+
         <!-- Navigation Menu -->
         <ul class="nav nav-pills flex-column mb-auto">
             <!-- Dashboard -->
