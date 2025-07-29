@@ -154,51 +154,219 @@ Route::get('/reports/sales/export', [ReportController::class, 'exportSalesReport
 
 ### Accessing Sales Reports
 
-1. **Navigation**: Dashboard → Reports → Sales Report
-2. **URL**: `http://your-domain/reports/sales`
-3. **Permissions**: Admin/Manager access required
+The sales reporting system is accessible through multiple navigation paths within the ApotekPro dashboard.
+
+#### **Navigation Methods**
+
+**Primary Navigation:**
+
+1. **Dashboard Menu**: Click "Dashboard" → Navigate to "Reports" section → Select "Sales Report"
+2. **Direct URL Access**: Navigate to `http://your-domain/reports/sales`
+3. **Breadcrumb Navigation**: Use breadcrumb trail for quick access from related pages
+
+**Access Requirements:**
+
+-   **Authentication**: User must be logged into the system
+-   **Authorization**: Admin or Manager role permissions required
+-   **Session Validation**: Active session with appropriate privileges
+-   **Route Protection**: Middleware ensures secure access to financial data
+
+#### **User Interface Overview**
+
+**Page Layout Structure:**
+
+```
+┌─────────────────────────────────────────────┐
+│ Header: Title + Breadcrumbs + Action Buttons │
+├─────────────────────────────────────────────┤
+│ Filter Panel: Date Range + Supplier Selection│
+├─────────────────────────────────────────────┤
+│ Metrics Row: 4 Key Performance Indicator Cards│
+├─────────────────────────────────────────────┤
+│ Analytics: Top Suppliers + Most Purchased Drugs│
+├─────────────────────────────────────────────┤
+│ Data Table: Detailed Purchase Orders + Pagination│
+└─────────────────────────────────────────────┘
+```
+
+**Action Buttons Available:**
+
+-   **Export Button**: Download report data (future enhancement)
+-   **Print Button**: Browser-based printing with optimized layout
+-   **Filter Button**: Apply selected date and supplier filters
+-   **View Details**: Individual purchase order examination
+-   **View Receipt**: Generate formatted receipt for specific orders
 
 ### Filtering Data
 
-1. **Date Range**:
+The sales report provides flexible filtering options to customize the analysis scope and focus on specific data segments.
 
-    - Select start and end dates
-    - Defaults to current month
-    - Automatic validation (start ≤ end)
+#### **Date Range Filtering**
 
-2. **Supplier Filter**:
+**Configuration Options:**
 
-    - Dropdown with all active suppliers
-    - "All Suppliers" option for comprehensive view
+-   **Start Date**: Beginning of the analysis period
+-   **End Date**: End of the analysis period
+-   **Default Range**: Current month (first day to current date)
+-   **Validation**: Automatic validation ensures start date ≤ end date
+-   **Date Picker**: HTML5 date input with calendar widget
 
-3. **Apply Filters**: Click "Filter" button to update results
+**Implementation Details:**
+
+```php
+// Date range validation in controller
+if (Carbon::parse($startDate)->gt(Carbon::parse($endDate))) {
+    return back()->with('error', 'Start date cannot be after end date.');
+}
+```
+
+**Business Use Cases:**
+
+-   **Monthly Reports**: Standard monthly performance analysis
+-   **Quarterly Reviews**: 3-month period comparisons
+-   **Custom Periods**: Special event or seasonal analysis
+-   **Year-over-Year**: Compare same periods across different years
+
+#### **Supplier Filtering**
+
+**Filter Options:**
+
+-   **All Suppliers**: Comprehensive view across all supplier relationships
+-   **Specific Supplier**: Focus on individual supplier performance
+-   **Dynamic Dropdown**: Populated from active supplier database records
+-   **Real-time Updates**: Filter results update immediately upon selection
+
+**Dropdown Implementation:**
+
+```html
+<select class="form-select" id="supplier_id" name="supplier_id">
+    <option value="">All Suppliers</option>
+    @foreach($suppliers as $supplier)
+        <option value="{{ $supplier->KdSupplier }}"
+                {{ $supplierId == $supplier->KdSupplier ? 'selected' : '' }}>
+            {{ $supplier->NmSupplier }}
+        </option>
+    @endforeach
+</select>
+```
+
+**Business Applications:**
+
+-   **Supplier Performance**: Evaluate individual supplier relationships
+-   **Contract Analysis**: Review specific supplier agreement performance
+-   **Cost Comparison**: Compare costs between different suppliers
+-   **Relationship Management**: Monitor supplier-specific trends
+
+#### **Filter Application Process**
+
+**User Workflow:**
+
+1. **Select Date Range**: Choose start and end dates using date pickers
+2. **Choose Supplier**: Select from dropdown (optional - defaults to "All")
+3. **Apply Filters**: Click "Filter" button to execute query
+4. **Review Results**: Dashboard updates with filtered data and metrics
+
+**Technical Process:**
+
+1. **Form Submission**: GET request with filter parameters
+2. **Validation**: Server-side validation of date ranges and supplier codes
+3. **Query Execution**: Database queries with WHERE clauses applied
+4. **Data Processing**: Calculations performed on filtered dataset
+5. **View Rendering**: Updated dashboard with new metrics and tables
 
 ### Interpreting Results
 
-#### **Metrics Cards**
+The sales report dashboard provides multiple layers of analytics to help understand purchase patterns and performance metrics.
 
--   **Total Purchases**: Number of purchase orders in period
--   **Total Amount**: Sum of all purchases minus discounts
--   **Average Order**: Mean order value for efficiency tracking
--   **Date Range**: Confirmation of selected period
+#### **Metrics Cards Overview**
 
-#### **Top Suppliers**
+**Total Purchases Card:**
 
--   Ranked by order count (frequency of orders)
--   Shows total spending per supplier
--   Gold/Silver/Bronze ranking indicators
+-   **Purpose**: Shows count of purchase orders in selected period
+-   **Calculation**: `COUNT(*)` from filtered purchase orders
+-   **Icon**: Shopping cart with primary blue color
+-   **Use Case**: Track order frequency and activity levels
 
-#### **Most Purchased Drugs**
+**Total Amount Card:**
 
--   Ranked by total value (quantity × purchase price)
--   Shows total quantities purchased
--   Identifies popular/high-value medications
+-   **Purpose**: Sum of all purchases minus discounts
+-   **Calculation**: `Σ(Jumlah × HargaBeli) - Diskon`
+-   **Icon**: Dollar sign with success green color
+-   **Format**: Indonesian Rupiah with proper thousand separators
+-   **Use Case**: Monitor total spending and budget tracking
+
+**Average Order Value Card:**
+
+-   **Purpose**: Mean purchase order value for efficiency tracking
+-   **Calculation**: `Total Amount ÷ Total Purchases`
+-   **Icon**: Chart bar with info blue color
+-   **Use Case**: Analyze order size trends and purchasing efficiency
+
+**Date Range Card:**
+
+-   **Purpose**: Visual confirmation of selected reporting period
+-   **Display**: Number of days and formatted date range
+-   **Icon**: Calendar with warning orange color
+-   **Use Case**: Ensure correct time period selection
+
+#### **Analytics Widgets Details**
+
+**Top Suppliers Ranking:**
+
+-   **Ranking Method**: Ordered by order count (frequency of purchases)
+-   **Display Elements**:
+    -   Supplier name with rank badge (gold/silver/bronze)
+    -   Total number of orders placed
+    -   Total spending amount in Indonesian Rupiah
+-   **Visual Indicators**: Color-coded ranking badges with gradient effects
+-   **Business Value**: Identify most reliable and valuable supplier relationships
+
+**Most Purchased Drugs Analysis:**
+
+-   **Ranking Method**: Ordered by total value (quantity × purchase price)
+-   **Display Elements**:
+    -   Drug name (`NmObat`) with rank indicator
+    -   Total quantity purchased across all orders
+    -   Total value calculated from purchase prices
+-   **Business Value**: Identify high-demand medications and inventory priorities
 
 #### **Purchase Orders Table**
 
--   Complete order details with financial information
--   Action buttons for detailed views and receipts
--   Pagination for performance with large datasets
+The detailed purchase orders table provides comprehensive order information with the following features:
+
+**Column Structure:**
+
+-   **Order #**: Purchase receipt number (`Nota`) with formatted date display
+-   **Date**: Transaction date (`TglNota`) with day-of-week information
+-   **Supplier**: Supplier name with truck icon indicator
+-   **Items**: Item count badge showing number of drugs purchased
+-   **Total Amount**: Calculated total with proper Indonesian currency formatting
+-   **Status**: Order completion status (typically "Completed")
+-   **Actions**: View details and receipt generation buttons
+
+**Table Features:**
+
+-   **Responsive Design**: Adapts to different screen sizes
+-   **Hover Effects**: Row highlighting for better user interaction
+-   **Pagination**: Efficient handling of large datasets with page controls
+-   **Search Integration**: Quick filtering within table data
+-   **Sort Capabilities**: Column-based sorting for better data organization
+
+**Financial Calculation Logic:**
+
+```php
+// Total calculation per order
+$subtotal = $purchase->purchaseDetails->sum(function($detail) {
+    return $detail->Jumlah * ($detail->drug->HargaBeli ?? 0);
+});
+$total = $subtotal - ($purchase->Diskon ?? 0);
+```
+
+**Action Buttons:**
+
+-   **View Details** (`fas fa-eye`): Navigate to detailed purchase view
+-   **View Receipt** (`fas fa-receipt`): Generate printable receipt
+-   **Responsive Button Groups**: Compact display on mobile devices
 
 ## Export and Print
 

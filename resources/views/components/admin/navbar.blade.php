@@ -138,19 +138,21 @@
                     </li>
                     <li><hr class="dropdown-divider"></li>
                     <li>
-                        <a class="dropdown-item" href="#">
+                        <a class="dropdown-item" href="#" onclick="showProfileModal()">
                             <i class="fas fa-user me-2"></i>Profile
                         </a>
                     </li>
                     <li>
-                        <a class="dropdown-item" href="#">
+                        <a class="dropdown-item" href="#" onclick="showSettingsModal()">
                             <i class="fas fa-cogs me-2"></i>Settings
                         </a>
                     </li>
                     <li><hr class="dropdown-divider"></li>
                     <li>
-                        <a class="dropdown-item text-danger" href="#" 
-                           onclick="event.preventDefault(); if(confirm('Are you sure you want to logout?')) { alert('Logout functionality will be implemented with authentication system'); }">
+                        <form method="POST" action="{{ route('logout') }}" id="logout-form" style="display: none;">
+                            @csrf
+                        </form>
+                        <a class="dropdown-item text-danger" href="#" onclick="confirmLogout()">
                             <i class="fas fa-sign-out-alt me-2"></i>Logout
                         </a>
                     </li>
@@ -168,6 +170,7 @@
 </nav>
 
 <script>
+    // Toggle fullscreen functionality
     function toggleFullscreen() {
         if (!document.fullscreenElement) {
             document.documentElement.requestFullscreen();
@@ -177,4 +180,32 @@
             }
         }
     }
+
+    // Logout confirmation and form submission
+    function confirmLogout() {
+        if (confirm('Are you sure you want to logout?')) {
+            document.getElementById('logout-form').submit();
+        }
+    }
+
+    // Profile modal placeholder (for future implementation)
+    function showProfileModal() {
+        alert('Profile management will be available in the next update!');
+    }
+
+    // Settings modal placeholder (for future implementation)
+    function showSettingsModal() {
+        alert('Settings panel will be available in the next update!');
+    }
+
+    // Auto-hide alerts after 5 seconds
+    document.addEventListener('DOMContentLoaded', function() {
+        setTimeout(function() {
+            const alerts = document.querySelectorAll('.alert-dismissible');
+            alerts.forEach(function(alert) {
+                const bsAlert = new bootstrap.Alert(alert);
+                bsAlert.close();
+            });
+        }, 5000);
+    });
 </script>

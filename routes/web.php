@@ -19,50 +19,55 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-// Public routes
-Route::get('/', [DashboardController::class, 'index'])->name('home');
-
-// Dashboard Routes (will be protected by auth later)
-Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
-Route::get('/dashboard/data', [DashboardController::class, 'data'])->name('dashboard.data');
-Route::get('/health', [DashboardController::class, 'health'])->name('health');
-
-// Supplier Routes
-Route::resource('suppliers', SupplierController::class);
-
-// Customer Routes
-Route::resource('customers', CustomerController::class);
-
-// Drug Routes
-Route::resource('drugs', DrugController::class);
-Route::get('/drugs-search', [DrugController::class, 'search'])->name('drugs.search');
-Route::get('/drugs-low-stock', [DrugController::class, 'lowStock'])->name('drugs.low-stock');
-Route::get('/drugs-expired', [DrugController::class, 'expired'])->name('drugs.expired');
-
-// Purchase Routes
-Route::resource('purchases', PurchaseController::class);
-Route::get('/purchases/{id}/receipt', [PurchaseController::class, 'receipt'])->name('purchases.receipt');
-Route::get('/purchases-search-drugs', [PurchaseController::class, 'searchDrugs'])->name('purchases.search-drugs');
-Route::get('/purchases-statistics', [PurchaseController::class, 'statistics'])->name('purchases.statistics');
-
-// Future routes for sales and purchases (placeholder for now)
-Route::group(['prefix' => 'sales'], function () {
-    Route::get('/', function () { 
-        return redirect()->route('dashboard')->with('info', 'Sales module coming soon'); 
-    })->name('sales.index');
-    Route::get('/create', function () { 
-        return redirect()->route('dashboard')->with('info', 'Sales module coming soon'); 
-    })->name('sales.create');
+// Public routes (login page)
+Route::get('/', function() {
+    return redirect()->route('login');
 });
 
-// Purchase routes are already defined above with Route::resource('purchases', PurchaseController::class)
-// No need for placeholder routes
+// Protected routes - require authentication
+Route::middleware('auth')->group(function () {
+    // Dashboard Routes
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::get('/dashboard/data', [DashboardController::class, 'data'])->name('dashboard.data');
+    Route::get('/health', [DashboardController::class, 'health'])->name('health');
 
-Route::group(['prefix' => 'reports'], function () {
-    Route::get('/sales', [App\Http\Controllers\ReportController::class, 'salesReport'])->name('reports.sales');
-    Route::get('/sales/export', [App\Http\Controllers\ReportController::class, 'exportSalesReport'])->name('reports.sales.export');
-    Route::get('/inventory', [App\Http\Controllers\ReportController::class, 'inventoryReport'])->name('reports.inventory');
-    Route::get('/financial', [App\Http\Controllers\ReportController::class, 'financialReport'])->name('reports.financial');
+    // Supplier Routes
+    Route::resource('suppliers', SupplierController::class);
+
+    // Customer Routes
+    Route::resource('customers', CustomerController::class);
+
+    // Drug Routes
+    Route::resource('drugs', DrugController::class);
+    Route::get('/drugs-search', [DrugController::class, 'search'])->name('drugs.search');
+    Route::get('/drugs-low-stock', [DrugController::class, 'lowStock'])->name('drugs.low-stock');
+    Route::get('/drugs-expired', [DrugController::class, 'expired'])->name('drugs.expired');
+
+    // Purchase Routes
+    Route::resource('purchases', PurchaseController::class);
+    Route::get('/purchases/{id}/receipt', [PurchaseController::class, 'receipt'])->name('purchases.receipt');
+    Route::get('/purchases-search-drugs', [PurchaseController::class, 'searchDrugs'])->name('purchases.search-drugs');
+    Route::get('/purchases-statistics', [PurchaseController::class, 'statistics'])->name('purchases.statistics');
+
+    // Future routes for sales and purchases (placeholder for now)
+    Route::group(['prefix' => 'sales'], function () {
+        Route::get('/', function () { 
+            return redirect()->route('dashboard')->with('info', 'Sales module coming soon'); 
+        })->name('sales.index');
+        Route::get('/create', function () { 
+            return redirect()->route('dashboard')->with('info', 'Sales module coming soon'); 
+        })->name('sales.create');
+    });
+
+    // Purchase routes are already defined above with Route::resource('purchases', PurchaseController::class)
+    // No need for placeholder routes
+
+    Route::group(['prefix' => 'reports'], function () {
+        Route::get('/sales', [App\Http\Controllers\ReportController::class, 'salesReport'])->name('reports.sales');
+        Route::get('/sales/export', [App\Http\Controllers\ReportController::class, 'exportSalesReport'])->name('reports.sales.export');
+        Route::get('/inventory', [App\Http\Controllers\ReportController::class, 'inventoryReport'])->name('reports.inventory');
+        Route::get('/financial', [App\Http\Controllers\ReportController::class, 'financialReport'])->name('reports.financial');
+    });
 });
 
 // Authentication routes (Laravel Breeze)
