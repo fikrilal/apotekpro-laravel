@@ -59,34 +59,10 @@
 
             <!-- My Orders -->
             <li class="nav-item">
-                <a class="nav-link text-white d-flex align-items-center py-2 px-3 {{ Request::routeIs('customer.orders.*') ? 'active bg-light text-primary' : '' }}" 
-                   data-bs-toggle="collapse" 
-                   data-bs-target="#ordersSubmenu" 
-                   aria-expanded="{{ Request::routeIs('customer.orders.*') ? 'true' : 'false' }}"
-                   role="button">
+                <a href="{{ route('customer.orders.index') }}" class="nav-link text-white {{ Request::routeIs('customer.orders.*') ? 'active bg-light text-primary' : '' }} d-flex align-items-center py-2 px-3">
                     <i class="fas fa-list me-2"></i>
                     My Orders
-                    <i class="fas fa-chevron-down ms-auto small"></i>
                 </a>
-                <div class="collapse {{ Request::routeIs('customer.orders.*') ? 'show' : '' }}" id="ordersSubmenu">
-                    <ul class="nav nav-pills flex-column ms-3">
-                        <li class="nav-item">
-                            <a href="{{ route('customer.orders.index') }}" class="nav-link text-light {{ Request::routeIs('customer.orders.index') ? 'active bg-secondary' : '' }} py-1 px-3">
-                                <i class="fas fa-circle me-2 small"></i>
-                                All Orders
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="{{ route('customer.orders.checkout') }}" class="nav-link text-light {{ Request::routeIs('customer.orders.checkout') ? 'active bg-secondary' : '' }} py-1 px-3">
-                                <i class="fas fa-circle me-2 small"></i>
-                                Checkout
-                                @if($cartCount > 0)
-                                    <span class="badge bg-warning text-dark ms-auto">{{ $cartCount }}</span>
-                                @endif
-                            </a>
-                        </li>
-                    </ul>
-                </div>
             </li>
 
             <!-- Account -->
@@ -109,19 +85,6 @@
                             </a>
                         </li>
                     </ul>
-                </div>
-            </li>
-
-            <!-- Quick Search -->
-            <li class="nav-item mt-3">
-                <div class="px-3">
-                    <form action="{{ route('customer.catalog.index') }}" method="GET" class="d-flex">
-                        <input type="text" name="search" class="form-control form-control-sm me-1" 
-                               placeholder="Search drugs..." value="{{ request('search') }}">
-                        <button type="submit" class="btn btn-light btn-sm">
-                            <i class="fas fa-search"></i>
-                        </button>
-                    </form>
                 </div>
             </li>
         </ul>

@@ -18,6 +18,11 @@ class DashboardController extends Controller
     {
         $user = Auth::user();
         
+        // Check if user has customer role
+        if ($user->role !== 'customer') {
+            return redirect()->route('dashboard')->with('error', 'Access denied. Customer area only.');
+        }
+        
         // Get customer code
         $customerCode = 'CUST' . str_pad($user->id, 4, '0', STR_PAD_LEFT);
         

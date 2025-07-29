@@ -19,6 +19,11 @@ class OrderController extends Controller
      */
     public function checkout()
     {
+        // Check if user has customer role
+        if (Auth::user()->role !== 'customer') {
+            return redirect()->route('dashboard')->with('error', 'Access denied. Customer area only.');
+        }
+        
         $cartItems = Cart::getCartItems(Auth::id());
         
         if ($cartItems->isEmpty()) {
@@ -156,6 +161,12 @@ class OrderController extends Controller
     public function index()
     {
         $user = Auth::user();
+        
+        // Check if user has customer role
+        if ($user->role !== 'customer') {
+            return redirect()->route('dashboard')->with('error', 'Access denied. Customer area only.');
+        }
+        
         $customerCode = 'CUST' . str_pad($user->id, 4, '0', STR_PAD_LEFT);
         
         $orders = Sale::with(['saleDetails'])

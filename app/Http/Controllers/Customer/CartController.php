@@ -15,6 +15,11 @@ class CartController extends Controller
      */
     public function index()
     {
+        // Check if user has customer role
+        if (Auth::user()->role !== 'customer') {
+            return redirect()->route('dashboard')->with('error', 'Access denied. Customer area only.');
+        }
+        
         $cartItems = Cart::getCartItems(Auth::id());
         $cartTotal = Cart::getCartTotal(Auth::id());
         

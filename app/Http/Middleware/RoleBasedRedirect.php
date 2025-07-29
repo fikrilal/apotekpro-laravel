@@ -38,6 +38,12 @@ class RoleBasedRedirect
                 return redirect()->route('customer.dashboard')
                     ->with('error', 'You do not have permission to access that page.');
             }
+            
+            // If admin/pharmacist tries to access customer routes, redirect to admin dashboard
+            if (in_array($user->role, ['admin', 'pharmacist']) && $this->isCustomerRoute($request)) {
+                return redirect()->route('dashboard')
+                    ->with('error', 'Access denied. Customer area only.');
+            }
         }
         
         return $next($request);
@@ -58,6 +64,26 @@ class RoleBasedRedirect
         ];
         
         foreach ($adminRoutes as $pattern) {
+            if ($request->routeIs($pattern)) {
+                return true;
+            }
+        }
+        
+        return false;
+    }
+    
+    /**
+     * Check if the current route is a customer route.
+     */
+    private function isCustomerRoute(Request $request): bool
+    {
+        $customerRoutes = [
+            'customer.dashboard',
+            'customer.cart.*',
+            'customer.orders.*'
+        ];
+        
+        foreach ($customerRoutes as $pattern) {
             if ($request->routeIs($pattern)) {
                 return true;
             }

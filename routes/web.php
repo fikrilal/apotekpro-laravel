@@ -11,6 +11,7 @@ use App\Http\Controllers\Customer\CartController;
 use App\Http\Controllers\Customer\OrderController;
 use App\Http\Controllers\Customer\DashboardController as CustomerDashboardController;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Auth;
 
 /*
 |--------------------------------------------------------------------------
@@ -23,9 +24,22 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-// Public routes (homepage redirects to catalog)
+// Public routes (homepage with role-based redirect)
 Route::get('/', function() {
-    return redirect()->route('customer.catalog.index');
+    if (Auth::check()) {
+        $user = Auth::user();
+        switch ($user->role) {
+            case 'admin':
+            case 'pharmacist':
+                return redirect()->route('dashboard');
+            case 'customer':
+                return redirect()->route('customer.dashboard');
+            default:
+                return redirect()->route('customer.catalog.index');
+        }
+    }
+    // If not logged in, go to login page
+    return redirect()->route('login');
 });
 
 // Admin routes - protected by auth and role-based redirect middleware
@@ -92,12 +106,13 @@ Route::group(['prefix' => 'catalog', 'as' => 'customer.catalog.'], function () {
     Route::get('/{id}', [CatalogController::class, 'show'])->name('show');
 });
 
-// Customer Cart and Order Routes (Require Authentication)
-Route::middleware('auth')->group(function () {
-    // Customer Dashboard
-    Route::get('/customer/dashboard', [CustomerDashboardController::class, 'index'])->name('customer.dashboard');
+// Customer Cart and Order Routes (Require Authentication and Customer Role)
+Route::middleware(['auth'])->group(function () {
+    // Customer Dashboard - Only for customers
+    Route::get('/customer/dashboard', [CustomerDashboardController::class, 'index'])
+        ->name('customer.dashboard');
     
-    // Shopping Cart Routes
+    // Shopping Cart Routes - Only for customers
     Route::group(['prefix' => 'cart', 'as' => 'customer.cart.'], function () {
         Route::get('/', [CartController::class, 'index'])->name('index');
         Route::post('/add', [CartController::class, 'add'])->name('add');
@@ -107,7 +122,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/count', [CartController::class, 'count'])->name('count');
     });
     
-    // Order Routes
+    // Order Routes - Only for customers
     Route::group(['prefix' => 'orders', 'as' => 'customer.orders.'], function () {
         Route::get('/', [OrderController::class, 'index'])->name('index');
         Route::get('/checkout', [OrderController::class, 'checkout'])->name('checkout');
