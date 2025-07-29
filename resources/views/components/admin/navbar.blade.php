@@ -33,106 +33,26 @@
 
         <!-- Right side navbar -->
         <ul class="navbar-nav ms-auto">
-            <!-- Quick Add Dropdown -->
-            <li class="nav-item dropdown">
-                <a class="nav-link dropdown-toggle" href="#" id="quickAddDropdown" role="button" 
-                   data-bs-toggle="dropdown" aria-expanded="false" title="Quick Add">
-                    <i class="fas fa-plus"></i>
-                    <span class="d-none d-lg-inline ms-1">Quick Add</span>
-                </a>
-                <ul class="dropdown-menu dropdown-menu-end">
-                    <li><h6 class="dropdown-header">Quick Add</h6></li>
-                    <li><hr class="dropdown-divider"></li>
-                    <li>
-                        <a class="dropdown-item" href="{{ route('drugs.create') }}">
-                            <i class="fas fa-pills me-2 text-primary"></i>Add Drug
-                        </a>
-                    </li>
-                    <li>
-                        <a class="dropdown-item" href="{{ route('suppliers.create') }}">
-                            <i class="fas fa-truck me-2 text-success"></i>Add Supplier
-                        </a>
-                    </li>
-                    <li>
-                        <a class="dropdown-item" href="{{ route('purchases.create') }}">
-                            <i class="fas fa-shopping-cart me-2 text-warning"></i>New Purchase Order
-                        </a>
-                    </li>
-                    <li>
-                        <a class="dropdown-item" href="{{ route('customers.create') }}">
-                            <i class="fas fa-users me-2 text-info"></i>Add Customer
-                        </a>
-                    </li>
-                </ul>
-            </li>
-
-            <!-- Notifications Dropdown -->
-            <li class="nav-item dropdown">
-                <a class="nav-link dropdown-toggle position-relative" href="#" id="notificationsDropdown" 
-                   role="button" data-bs-toggle="dropdown" aria-expanded="false" title="Notifications">
-                    <i class="far fa-bell"></i>
-                    @php
-                        $lowStockCount = \App\Models\Drug::active()->lowStock(10)->count();
-                        $expiredCount = \App\Models\Drug::active()->expired()->count();
-                        $totalNotifications = $lowStockCount + $expiredCount;
-                    @endphp
-                    @if($totalNotifications > 0)
-                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-warning text-dark">
-                            {{ $totalNotifications }}
-                        </span>
-                    @endif
-                </a>
-                <ul class="dropdown-menu dropdown-menu-end" style="min-width: 300px;">
-                    <li><h6 class="dropdown-header">{{ $totalNotifications }} Notifications</h6></li>
-                    <li><hr class="dropdown-divider"></li>
-                    @if($lowStockCount > 0)
-                        <li>
-                            <a class="dropdown-item d-flex justify-content-between align-items-center" 
-                               href="{{ route('drugs.low-stock') }}">
-                                <div>
-                                    <i class="fas fa-exclamation-triangle text-warning me-2"></i>
-                                    Low stock alert
-                                </div>
-                                <span class="badge bg-warning text-dark">{{ $lowStockCount }}</span>
-                            </a>
-                        </li>
-                    @endif
-                    @if($expiredCount > 0)
-                        <li>
-                            <a class="dropdown-item d-flex justify-content-between align-items-center" 
-                               href="{{ route('drugs.expired') }}">
-                                <div>
-                                    <i class="fas fa-calendar-times text-danger me-2"></i>
-                                    Expired drugs
-                                </div>
-                                <span class="badge bg-danger">{{ $expiredCount }}</span>
-                            </a>
-                        </li>
-                    @endif
-                    @if($totalNotifications === 0)
-                        <li>
-                            <a class="dropdown-item" href="#">
-                                <i class="fas fa-check text-success me-2"></i>All clear!
-                            </a>
-                        </li>
-                    @endif
-                    <li><hr class="dropdown-divider"></li>
-                    <li><a class="dropdown-item text-center" href="#">View All</a></li>
-                </ul>
-            </li>
-
             <!-- User Menu -->
             <li class="nav-item dropdown">
                 <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="userDropdown" 
                    role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                    <img src="{{ asset('dist/img/user2-160x160.jpg') }}" alt="User" 
-                         class="rounded-circle me-2" width="24" height="24">
-                    <span class="d-none d-lg-inline">Admin</span>
+                    <span class="d-none d-lg-inline">
+                        @if(Auth::user()->role === 'admin')
+                            Administrator
+                        @elseif(Auth::user()->role === 'pharmacist')
+                            Pharmacist
+                        @elseif(Auth::user()->role === 'customer')
+                            Customer
+                        @else
+                            User
+                        @endif
+                    </span>
                 </a>
                 <ul class="dropdown-menu dropdown-menu-end">
                     <li>
                         <h6 class="dropdown-header d-flex justify-content-between align-items-center">
-                            <strong>Admin User</strong>
+                            <strong>{{ Auth::user()->name ?? 'User' }}</strong>
                             <span class="badge bg-success">Online</span>
                         </h6>
                     </li>

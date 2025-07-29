@@ -5,29 +5,7 @@
         <div class="sidebar-header p-3 border-bottom border-secondary">
             <a href="{{ route('dashboard') }}" class="d-flex align-items-center text-white text-decoration-none">
                 <img src="{{ asset('dist/img/AdminLTELogo.png') }}" alt="ApotekPro" class="rounded-circle me-2" width="32" height="32">
-                <span class="fs-5 fw-bold">ApotekPro</span>
             </a>
-        </div>
-
-        <!-- User Panel -->
-        <div class="user-panel p-3 border-bottom border-secondary">
-            <div class="d-flex align-items-center text-white">
-                <img src="{{ asset('dist/img/user2-160x160.jpg') }}" alt="User" class="rounded-circle me-2" width="32" height="32">
-                <div class="flex-grow-1">
-                    <div class="fw-semibold">Admin User</div>
-                    <small class="text-muted">Administrator</small>
-                </div>
-            </div>
-        </div>
-
-        <!-- Search Form -->
-        <div class="p-3 border-bottom border-secondary">
-            <div class="input-group input-group-sm">
-                <input type="search" class="form-control bg-dark border-secondary text-white" placeholder="Search menu..." aria-label="Search">
-                <button class="btn btn-outline-secondary" type="button">
-                    <i class="fas fa-search"></i>
-                </button>
-            </div>
         </div>
 
         <!-- Navigation Menu -->
@@ -93,7 +71,39 @@
                 </div>
             </li>
 
-            <!-- Suppliers Management -->
+            <!-- Sales Management - Admin and Pharmacist -->
+            @if(in_array(Auth::user()->role, ['admin', 'pharmacist']))
+            <li class="nav-item">
+                <a class="nav-link text-white d-flex align-items-center py-2 px-3 {{ Request::routeIs('sales.*') ? 'active bg-primary' : '' }}" 
+                   data-bs-toggle="collapse" 
+                   data-bs-target="#salesSubmenu" 
+                   aria-expanded="{{ Request::routeIs('sales.*') ? 'true' : 'false' }}"
+                   role="button">
+                    <i class="fas fa-cash-register me-2"></i>
+                    Sales
+                    <i class="fas fa-chevron-down ms-auto small"></i>
+                </a>
+                <div class="collapse {{ Request::routeIs('sales.*') ? 'show' : '' }}" id="salesSubmenu">
+                    <ul class="nav nav-pills flex-column ms-3">
+                        <li class="nav-item">
+                            <a href="{{ route('sales.index') }}" class="nav-link text-light {{ Request::routeIs('sales.index') ? 'active bg-secondary' : '' }} py-1 px-3">
+                                <i class="fas fa-circle me-2 small"></i>
+                                All Sales
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{{ route('sales.create') }}" class="nav-link text-light {{ Request::routeIs('sales.create') ? 'active bg-secondary' : '' }} py-1 px-3">
+                                <i class="fas fa-circle me-2 small"></i>
+                                New Sale
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+            @endif
+
+            <!-- Suppliers Management - Admin Only -->
+            @if(Auth::user()->role === 'admin')
             <li class="nav-item">
                 <a class="nav-link text-white d-flex align-items-center py-2 px-3 {{ Request::routeIs('suppliers.*') ? 'active bg-primary' : '' }}" 
                    data-bs-toggle="collapse" 
@@ -121,8 +131,10 @@
                     </ul>
                 </div>
             </li>
+            @endif
 
-            <!-- Customers Management -->
+            <!-- Customers Management - Admin Only -->
+            @if(Auth::user()->role === 'admin')
             <li class="nav-item">
                 <a class="nav-link text-white d-flex align-items-center py-2 px-3 {{ Request::routeIs('customers.*') ? 'active bg-primary' : '' }}" 
                    data-bs-toggle="collapse" 
@@ -150,6 +162,7 @@
                     </ul>
                 </div>
             </li>
+            @endif
 
             <!-- Purchase Management -->
             <li class="nav-item">
@@ -216,16 +229,16 @@
                     </ul>
                 </div>
             </li>
-
-            <!-- Divider -->
-            <hr class="my-3 text-secondary">
         </ul>
 
         <!-- Logout -->
         <div class="border-top border-secondary pt-3 mt-3">
             <div class="nav-item">
+                <form id="sidebar-logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
+                    @csrf
+                </form>
                 <a href="#" class="nav-link text-white d-flex align-items-center py-2 px-3" 
-                   onclick="event.preventDefault(); if(confirm('Are you sure you want to logout?')) { alert('Logout functionality will be implemented with authentication system'); }">
+                   onclick="event.preventDefault(); if(confirm('Are you sure you want to logout?')) { document.getElementById('sidebar-logout-form').submit(); }">
                     <i class="fas fa-sign-out-alt me-2"></i>
                     Logout
                 </a>

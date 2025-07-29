@@ -31,17 +31,30 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard/data', [DashboardController::class, 'data'])->name('dashboard.data');
     Route::get('/health', [DashboardController::class, 'health'])->name('health');
 
-    // Supplier Routes
-    Route::resource('suppliers', SupplierController::class);
+    // Admin-Only Routes
+    Route::middleware('admin')->group(function () {
+        // Supplier Routes (Admin Only)
+        Route::resource('suppliers', SupplierController::class);
 
-    // Customer Routes
-    Route::resource('customers', CustomerController::class);
+        // Customer Routes (Admin Only)
+        Route::resource('customers', CustomerController::class);
+    });
 
-    // Drug Routes
+    // Drug Routes (Available to Admin and Pharmacist)
     Route::resource('drugs', DrugController::class);
     Route::get('/drugs-search', [DrugController::class, 'search'])->name('drugs.search');
     Route::get('/drugs-low-stock', [DrugController::class, 'lowStock'])->name('drugs.low-stock');
     Route::get('/drugs-expired', [DrugController::class, 'expired'])->name('drugs.expired');
+
+    // Sales Routes (Available to Admin and Pharmacist)
+    Route::group(['prefix' => 'sales'], function () {
+        Route::get('/', function () { 
+            return redirect()->route('dashboard')->with('info', 'Sales module coming soon - accessible to Admin and Pharmacist'); 
+        })->name('sales.index');
+        Route::get('/create', function () { 
+            return redirect()->route('dashboard')->with('info', 'New Sale transaction coming soon'); 
+        })->name('sales.create');
+    });
 
     // Purchase Routes
     Route::resource('purchases', PurchaseController::class);

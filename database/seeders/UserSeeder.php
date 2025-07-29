@@ -16,21 +16,21 @@ class UserSeeder extends Seeder
         // Create test users for the 3 defined roles from MVP_FEATURES.md
         $users = [
             [
-                'name' => 'Admin ApotekPro',
+                'name' => 'Admin',
                 'email' => 'admin@apotekpro.com',
                 'password' => Hash::make('admin123'),
                 'role' => 'admin',
                 'email_verified_at' => now(),
             ],
             [
-                'name' => 'Pharmacist ApotekPro', 
+                'name' => 'Pharmacist', 
                 'email' => 'pharmacist@apotekpro.com',
                 'password' => Hash::make('pharmacist123'),
                 'role' => 'pharmacist',
                 'email_verified_at' => now(),
             ],
             [
-                'name' => 'Customer ApotekPro',
+                'name' => 'Customer',
                 'email' => 'customer@apotekpro.com', 
                 'password' => Hash::make('customer123'),
                 'role' => 'customer',
