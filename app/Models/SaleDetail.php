@@ -36,6 +36,7 @@ class SaleDetail extends Model
         'Nota',
         'KdObat',
         'Jumlah',
+        'HargaJual',
     ];
     
     /**
@@ -43,6 +44,7 @@ class SaleDetail extends Model
      */
     protected $casts = [
         'Jumlah' => 'integer',
+        'HargaJual' => 'decimal:2',
     ];
     
     /**
@@ -66,6 +68,6 @@ class SaleDetail extends Model
      */
     public function getLineTotalAttribute()
     {
-        return $this->Jumlah * $this->drug->HargaJual;
+        return $this->Jumlah * $this->HargaJual;
     }
 }

@@ -36,6 +36,7 @@ class Sale extends Model
         'Nota',
         'TglNota',
         'KdPelanggan',
+        'Total',
         'Diskon',
     ];
     
@@ -44,6 +45,7 @@ class Sale extends Model
      */
     protected $casts = [
         'TglNota' => 'date',
+        'Total' => 'decimal:2',
         'Diskon' => 'decimal:2',
     ];
     
@@ -69,9 +71,9 @@ class Sale extends Model
     public function getTotalAmountAttribute()
     {
         $subtotal = $this->saleDetails->sum(function ($detail) {
-            return $detail->Jumlah * $detail->drug->HargaJual;
+            return $detail->Jumlah * $detail->HargaJual;
         });
         
-        return $subtotal - $this->Diskon;
+        return $subtotal - ($this->Diskon ?? 0);
     }
 }

@@ -64,30 +64,15 @@ Route::middleware(['auth', 'role.redirect'])->group(function () {
     Route::get('/drugs-expired', [DrugController::class, 'expired'])->name('drugs.expired');
 
     // Sales Routes (Available to Admin and Pharmacist)
-    Route::group(['prefix' => 'sales'], function () {
-        Route::get('/', function () { 
-            return redirect()->route('dashboard')->with('info', 'Sales module coming soon - accessible to Admin and Pharmacist'); 
-        })->name('sales.index');
-        Route::get('/create', function () { 
-            return redirect()->route('dashboard')->with('info', 'New Sale transaction coming soon'); 
-        })->name('sales.create');
-    });
+    Route::resource('sales', App\Http\Controllers\SaleController::class);
+    Route::get('/sales/{nota}/receipt', [App\Http\Controllers\SaleController::class, 'receipt'])->name('sales.receipt');
+    Route::get('/sales-search-drugs', [App\Http\Controllers\SaleController::class, 'searchDrugs'])->name('sales.search-drugs');
 
     // Purchase Routes
     Route::resource('purchases', PurchaseController::class);
     Route::get('/purchases/{id}/receipt', [PurchaseController::class, 'receipt'])->name('purchases.receipt');
     Route::get('/purchases-search-drugs', [PurchaseController::class, 'searchDrugs'])->name('purchases.search-drugs');
     Route::get('/purchases-statistics', [PurchaseController::class, 'statistics'])->name('purchases.statistics');
-
-    // Future routes for sales and purchases (placeholder for now)
-    Route::group(['prefix' => 'sales'], function () {
-        Route::get('/', function () { 
-            return redirect()->route('dashboard')->with('info', 'Sales module coming soon'); 
-        })->name('sales.index');
-        Route::get('/create', function () { 
-            return redirect()->route('dashboard')->with('info', 'Sales module coming soon'); 
-        })->name('sales.create');
-    });
 
     // Purchase routes are already defined above with Route::resource('purchases', PurchaseController::class)
     // No need for placeholder routes

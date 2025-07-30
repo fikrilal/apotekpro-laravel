@@ -2,8 +2,12 @@
   "permissions": {
     "allow": [
       "Bash(php artisan view:clear:*)",
-      "Bash(php artisan:*)"
+      "Bash(php artisan:*)",
+      "Bash(php:*)"
     ],
-    "deny": []
+    "deny": [],
+    "additionalDirectories": [
+      "C:\\Development\\_SIDE\\dr-crud-laravel"
+    ]
   }
 }
