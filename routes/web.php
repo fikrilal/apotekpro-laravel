@@ -116,8 +116,14 @@ Route::middleware(['auth'])->group(function () {
 
 // Authentication routes (Laravel Breeze)
 Route::middleware('auth')->group(function () {
+    // Profile routes - separate pages for each action
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::get('/profile/information', [ProfileController::class, 'information'])->name('profile.information');
+    Route::get('/profile/password', [ProfileController::class, 'password'])->name('profile.password');
+    Route::get('/profile/delete', [ProfileController::class, 'delete'])->name('profile.delete');
+    
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::put('/profile/password', [ProfileController::class, 'updatePassword'])->name('profile.password.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
