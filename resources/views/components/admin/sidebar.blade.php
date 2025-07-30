@@ -1,33 +1,6 @@
 <!-- Bootstrap Sidebar -->
 <nav class="bg-dark sidebar" id="sidebarMenu" style="width: 250px;">
     <div class="position-sticky pt-3">
-        <!-- Brand Logo -->
-        <div class="sidebar-header p-3 border-bottom border-secondary">
-            <a href="{{ route('dashboard') }}" class="d-flex align-items-center text-white text-decoration-none">
-                <img src="{{ asset('dist/img/AdminLTELogo.png') }}" alt="ApotekPro" class="rounded-circle me-2" width="32" height="32">
-            </a>
-        </div>
-
-        <!-- User Panel -->
-        <div class="user-panel p-3 border-bottom border-secondary">
-            <div class="d-flex align-items-center text-white">
-                <div class="flex-grow-1">
-                    <div class="fw-semibold">{{ Auth::user()->name ?? 'User' }}</div>
-                    <small class="text-muted">
-                        @if(Auth::user()->role === 'admin')
-                            Administrator
-                        @elseif(Auth::user()->role === 'pharmacist')
-                            Pharmacist
-                        @elseif(Auth::user()->role === 'customer')
-                            Customer
-                        @else
-                            User
-                        @endif
-                    </small>
-                </div>
-            </div>
-        </div>
-
         <!-- Navigation Menu -->
         <ul class="nav nav-pills flex-column mb-auto">
             <!-- Dashboard -->
@@ -213,13 +186,15 @@
                 </div>
             </li>
 
-            <!-- Sales Report -->
+            <!-- Sales Report - Admin Only -->
+            @if(Auth::user()->role === 'admin')
             <li class="nav-item">
                 <a href="{{ route('reports.sales') }}" class="nav-link text-white {{ Request::routeIs('reports.sales') ? 'active bg-primary' : '' }} d-flex align-items-center py-2 px-3">
                     <i class="fas fa-chart-line me-2"></i>
                     Sales Report
                 </a>
             </li>
+            @endif
         </ul>
 
         <!-- Logout -->

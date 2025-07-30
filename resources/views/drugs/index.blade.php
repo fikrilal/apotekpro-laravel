@@ -81,6 +81,7 @@
                                 <th>Buy Price</th>
                                 <th>Sell Price</th>
                                 <th>Status</th>
+                                <th>Expiry</th>
                                 <th>Actions</th>
                             </tr>
                         </thead>
@@ -109,6 +110,19 @@
                                         <span class="badge {{ $drug->status === 'active' ? 'bg-success' : 'bg-secondary' }}">
                                             {{ ucfirst($drug->status) }}
                                         </span>
+                                    </td>
+                                    <td>
+                                        @if($drug->TanggalKadaluarsa)
+                                            @if($drug->TanggalKadaluarsa->isPast())
+                                                <span class="badge bg-danger">Expired</span>
+                                            @elseif($drug->TanggalKadaluarsa->diffInDays(now()) <= 30)
+                                                <span class="badge bg-warning text-dark">{{ $drug->TanggalKadaluarsa->diffInDays(now()) }}d left</span>
+                                            @else
+                                                <span class="badge bg-success">{{ $drug->TanggalKadaluarsa->format('M Y') }}</span>
+                                            @endif
+                                        @else
+                                            <span class="text-muted">-</span>
+                                        @endif
                                     </td>
                                     <td>
                                         <div class="btn-group" role="group">

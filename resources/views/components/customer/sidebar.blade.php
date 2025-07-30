@@ -1,28 +1,6 @@
 <!-- Customer Sidebar -->
 <nav class="bg-primary sidebar" id="customerSidebarMenu" style="width: 250px; min-height: 100vh;">
     <div class="position-sticky pt-3">
-        <!-- Brand Logo -->
-        <div class="sidebar-header p-3 border-bottom border-light">
-            <a href="{{ route('customer.dashboard') }}" class="d-flex align-items-center text-white text-decoration-none">
-                <i class="fas fa-pills fa-2x me-2"></i>
-                <div>
-                    <h5 class="mb-0">ApotekPro</h5>
-                    <small class="text-light">Customer Portal</small>
-                </div>
-            </a>
-        </div>
-
-        <!-- User Panel -->
-        <div class="user-panel p-3 border-bottom border-light">
-            <div class="d-flex align-items-center text-white">
-                <i class="fas fa-user-circle fa-2x me-3 text-light"></i>
-                <div class="flex-grow-1">
-                    <div class="fw-semibold">{{ Auth::user()->name ?? 'User' }}</div>
-                    <small class="text-light">Customer</small>
-                </div>
-            </div>
-        </div>
-
         <!-- Navigation Menu -->
         <ul class="nav nav-pills flex-column mb-auto">
             <!-- Dashboard -->

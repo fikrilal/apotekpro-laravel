@@ -94,6 +94,12 @@ class CartController extends Controller
      */
     public function update(Request $request, $id)
     {
+        \Log::info('Cart update request received', [
+            'id' => $id,
+            'qty' => $request->qty,
+            'user_id' => Auth::id()
+        ]);
+        
         $request->validate([
             'qty' => 'required|integer|min:1',
         ]);
@@ -112,6 +118,12 @@ class CartController extends Controller
         }
         
         $cartItem->update(['qty' => $request->qty]);
+        
+        \Log::info('Cart item updated successfully', [
+            'id' => $id,
+            'new_qty' => $request->qty,
+            'subtotal' => $cartItem->subtotal
+        ]);
         
         return response()->json([
             'success' => true,

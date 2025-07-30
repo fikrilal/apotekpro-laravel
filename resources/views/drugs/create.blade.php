@@ -187,6 +187,21 @@
                             @enderror
                         </div>
 
+                        <!-- Expiry Date -->
+                        <div class="mb-3">
+                            <label for="TanggalKadaluarsa" class="form-label">Expiry Date</label>
+                            <input type="date" 
+                                   class="form-control @error('TanggalKadaluarsa') is-invalid @enderror" 
+                                   id="TanggalKadaluarsa" 
+                                   name="TanggalKadaluarsa" 
+                                   value="{{ old('TanggalKadaluarsa') }}"
+                                   min="{{ date('Y-m-d') }}">
+                            @error('TanggalKadaluarsa')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                            <div class="form-text">Leave empty if the drug doesn't have an expiry date</div>
+                        </div>
+
                         <div class="row">
                             <div class="col-12">
                                 <button type="submit" class="btn btn-primary">

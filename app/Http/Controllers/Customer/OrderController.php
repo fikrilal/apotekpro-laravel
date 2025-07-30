@@ -95,31 +95,35 @@ class OrderController extends Controller
             // Generate sale number
             $saleNumber = 'ORD' . date('Ymd') . str_pad(Sale::whereDate('TglNota', today())->count() + 1, 4, '0', STR_PAD_LEFT);
             
-            // Create sale record
+            // Calculate total amount first
+            $totalAmount = 0;
+            foreach ($cartItems as $item) {
+                $totalAmount += $item->subtotal;
+            }
+            
+            // Create sale record with total
             $sale = Sale::create([
                 'Nota' => $saleNumber,
                 'TglNota' => now(),
                 'KdPelanggan' => $customer->KdPelanggan,
+                'Total' => $totalAmount,
                 'Diskon' => 0,
             ]);
-            
-            $totalAmount = 0;
             
             // Create sale details and update stock
             foreach ($cartItems as $item) {
                 $drug = Drug::findOrFail($item->KdObat);
                 
-                // Create sale detail
+                // Create sale detail with price
                 SaleDetail::create([
                     'Nota' => $sale->Nota,
                     'KdObat' => $item->KdObat,
                     'Jumlah' => $item->qty,
+                    'HargaJual' => $drug->HargaJual,
                 ]);
                 
                 // Update drug stock
                 $drug->decrement('Stok', $item->qty);
-                
-                $totalAmount += $item->subtotal;
             }
             
             // Clear the cart

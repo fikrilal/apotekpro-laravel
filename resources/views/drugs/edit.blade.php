@@ -122,6 +122,21 @@
                             </div>
                         </div>
 
+                        <!-- Expiry Date -->
+                        <div class="mb-3">
+                            <label for="TanggalKadaluarsa" class="form-label">Expiry Date</label>
+                            <input type="date" 
+                                   class="form-control @error('TanggalKadaluarsa') is-invalid @enderror" 
+                                   id="TanggalKadaluarsa" 
+                                   name="TanggalKadaluarsa" 
+                                   value="{{ old('TanggalKadaluarsa', $drug->TanggalKadaluarsa ? $drug->TanggalKadaluarsa->format('Y-m-d') : '') }}"
+                                   min="{{ date('Y-m-d') }}">
+                            @error('TanggalKadaluarsa')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                            <div class="form-text">Leave empty if the drug doesn't have an expiry date</div>
+                        </div>
+
                         <!-- Supplier -->
                         <div class="mb-3">
                             <label for="KdSupplier" class="form-label">Supplier *</label>

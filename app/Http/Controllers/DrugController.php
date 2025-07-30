@@ -49,7 +49,8 @@ class DrugController extends Controller
                 'HargaJual' => 'required|numeric|min:0|gte:HargaBeli',
                 'Stok' => 'required|integer|min:0',
                 'KdSupplier' => 'required|string|exists:tabel_supplier,KdSupplier',
-                'status' => 'sometimes|in:active,inactive'
+                'status' => 'sometimes|in:active,inactive',
+                'TanggalKadaluarsa' => 'nullable|date|after:today'
             ]);
 
             // Set default status if not provided
@@ -121,7 +122,8 @@ class DrugController extends Controller
                 'HargaJual' => 'required|numeric|min:0|gte:HargaBeli',
                 'Stok' => 'required|integer|min:0',
                 'KdSupplier' => 'required|string|exists:tabel_supplier,KdSupplier',
-                'status' => 'sometimes|in:active,inactive'
+                'status' => 'sometimes|in:active,inactive',
+                'TanggalKadaluarsa' => 'nullable|date|after:today'
             ]);
 
             $drug->update($validatedData);
