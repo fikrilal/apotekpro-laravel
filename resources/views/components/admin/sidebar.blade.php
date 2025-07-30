@@ -213,41 +213,12 @@
                 </div>
             </li>
 
-            <!-- Reports -->
+            <!-- Sales Report -->
             <li class="nav-item">
-                <a class="nav-link text-white d-flex align-items-center py-2 px-3" 
-                   data-bs-toggle="collapse" 
-                   data-bs-target="#reportsSubmenu" 
-                   aria-expanded="false"
-                   role="button">
-                    <i class="fas fa-chart-pie me-2"></i>
-                    Reports
-                    <i class="fas fa-chevron-down ms-auto small"></i>
+                <a href="{{ route('reports.sales') }}" class="nav-link text-white {{ Request::routeIs('reports.sales') ? 'active bg-primary' : '' }} d-flex align-items-center py-2 px-3">
+                    <i class="fas fa-chart-line me-2"></i>
+                    Sales Report
                 </a>
-                <div class="collapse" id="reportsSubmenu">
-                    <ul class="nav nav-pills flex-column ms-3">
-                        <li class="nav-item">
-                            <a href="{{ route('reports.sales') }}" class="nav-link text-light {{ Request::routeIs('reports.sales') ? 'active bg-secondary' : '' }} py-1 px-3">
-                                <i class="fas fa-circle me-2 small"></i>
-                                Sales Report
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="{{ route('reports.inventory') }}" class="nav-link text-light {{ Request::routeIs('reports.inventory') ? 'active bg-secondary' : '' }} py-1 px-3 d-flex align-items-center">
-                                <i class="fas fa-circle me-2 small"></i>
-                                Inventory Report
-                                <span class="badge bg-info ms-auto">Soon</span>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="{{ route('reports.financial') }}" class="nav-link text-light {{ Request::routeIs('reports.financial') ? 'active bg-secondary' : '' }} py-1 px-3 d-flex align-items-center">
-                                <i class="fas fa-circle me-2 small"></i>
-                                Financial Report
-                                <span class="badge bg-info ms-auto">Soon</span>
-                            </a>
-                        </li>
-                    </ul>
-                </div>
             </li>
         </ul>
 

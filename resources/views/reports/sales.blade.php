@@ -47,7 +47,7 @@
                                 <div>
                                     <h1 class="h3 mb-1 text-white">Sales Report</h1>
                                     <p class="mb-0 text-white-75">
-                                        Comprehensive purchase analytics and insights
+                                        Comprehensive sales analytics and insights
                                     </p>
                                 </div>
                             </div>
@@ -90,13 +90,13 @@
                                    value="{{ $endDate }}" max="{{ date('Y-m-d') }}">
                         </div>
                         <div class="col-md-4">
-                            <label for="supplier_id" class="form-label">Supplier</label>
-                            <select class="form-select" id="supplier_id" name="supplier_id">
-                                <option value="">All Suppliers</option>
-                                @foreach($suppliers as $supplier)
-                                    <option value="{{ $supplier->KdSupplier }}" 
-                                            {{ $supplierId == $supplier->KdSupplier ? 'selected' : '' }}>
-                                        {{ $supplier->NmSupplier }}
+                            <label for="customer_id" class="form-label">Customer</label>
+                            <select class="form-select" id="customer_id" name="customer_id">
+                                <option value="">All Customers</option>
+                                @foreach($customers as $customer)
+                                    <option value="{{ $customer->KdPelanggan }}" 
+                                            {{ $customerId == $customer->KdPelanggan ? 'selected' : '' }}>
+                                        {{ $customer->NmPelanggan }}
                                     </option>
                                 @endforeach
                             </select>
@@ -120,16 +120,16 @@
                     <div class="d-flex align-items-center justify-content-between">
                         <div class="flex-grow-1">
                             <div class="text-uppercase text-muted fw-semibold mb-2" style="font-size: 0.75rem;">
-                                Total Purchases
+                                Total Sales
                             </div>
-                            <h2 class="mb-0 text-primary fw-bold">{{ number_format($totalPurchases) }}</h2>
+                            <h2 class="mb-0 text-primary fw-bold">{{ number_format($totalSales) }}</h2>
                             <small class="text-muted">
-                                <i class="fas fa-shopping-cart me-1"></i>Purchase orders
+                                <i class="fas fa-shopping-bag me-1"></i>Sale transactions
                             </small>
                         </div>
                         <div class="ms-3">
                             <div class="metric-icon bg-primary-soft text-primary">
-                                <i class="fas fa-shopping-cart fa-lg"></i>
+                                <i class="fas fa-shopping-bag fa-lg"></i>
                             </div>
                         </div>
                     </div>
@@ -143,9 +143,9 @@
                     <div class="d-flex align-items-center justify-content-between">
                         <div class="flex-grow-1">
                             <div class="text-uppercase text-muted fw-semibold mb-2" style="font-size: 0.75rem;">
-                                Total Amount
+                                Total Revenue
                             </div>
-                            <h2 class="mb-0 text-success fw-bold">Rp {{ number_format($totalAmount, 0, ',', '.') }}</h2>
+                            <h2 class="mb-0 text-success fw-bold">Rp {{ number_format($totalRevenue, 0, ',', '.') }}</h2>
                             <small class="text-muted">
                                 <i class="fas fa-dollar-sign me-1"></i>Revenue generated
                             </small>
@@ -209,18 +209,18 @@
 
     <!-- Analytics Row -->
     <div class="row mb-4">
-        <!-- Top Suppliers -->
+        <!-- Top Customers -->
         <div class="col-lg-6 mb-4">
             <div class="card border-0 shadow-sm h-100">
                 <div class="card-header bg-light border-0">
                     <h5 class="card-title mb-0">
-                        <i class="fas fa-trophy text-success me-2"></i>Top Suppliers by Volume
+                        <i class="fas fa-trophy text-success me-2"></i>Top Customers by Volume
                     </h5>
                 </div>
                 <div class="card-body">
-                    @if($topSuppliers->count() > 0)
+                    @if($topCustomers->count() > 0)
                         <div class="list-group list-group-flush">
-                            @foreach($topSuppliers as $index => $supplier)
+                            @foreach($topCustomers as $index => $customer)
                                 <div class="list-group-item border-0 px-0">
                                     <div class="row align-items-center">
                                         <div class="col-auto">
@@ -229,15 +229,15 @@
                                             </div>
                                         </div>
                                         <div class="col">
-                                            <h6 class="mb-1">{{ $supplier->supplier->NmSupplier }}</h6>
+                                            <h6 class="mb-1">{{ $customer->customer->NmPelanggan }}</h6>
                                             <p class="text-muted small mb-0">
-                                                {{ $supplier->order_count }} orders
+                                                {{ $customer->order_count }} orders
                                             </p>
                                         </div>
                                         <div class="col-auto">
                                             <div class="text-end">
                                                 <div class="fw-semibold text-success">
-                                                    Rp {{ number_format($supplier->total_spent, 0, ',', '.') }}
+                                                    Rp {{ number_format($customer->total_spent, 0, ',', '.') }}
                                                 </div>
                                             </div>
                                         </div>
@@ -248,7 +248,7 @@
                     @else
                         <div class="text-center py-4">
                             <i class="fas fa-chart-bar text-muted fa-2x"></i>
-                            <p class="text-muted mt-2">No supplier data for this period</p>
+                            <p class="text-muted mt-2">No customer data for this period</p>
                         </div>
                     @endif
                 </div>
@@ -260,7 +260,7 @@
             <div class="card border-0 shadow-sm h-100">
                 <div class="card-header bg-light border-0">
                     <h5 class="card-title mb-0">
-                        <i class="fas fa-pills text-primary me-2"></i>Most Purchased Drugs
+                        <i class="fas fa-pills text-primary me-2"></i>Best Selling Drugs
                     </h5>
                 </div>
                 <div class="card-body">
@@ -283,7 +283,7 @@
                                         <div class="col-auto">
                                             <div class="text-end">
                                                 <div class="fw-semibold text-primary">
-                                                    Rp {{ number_format($drug->total_value, 0, ',', '.') }}
+                                                    Rp {{ number_format($drug->total_revenue, 0, ',', '.') }}
                                                 </div>
                                             </div>
                                         </div>
@@ -302,32 +302,32 @@
         </div>
     </div>
 
-    <!-- Purchase Orders Table -->
+    <!-- Sales Transactions Table -->
     <div class="row">
         <div class="col-12">
             <div class="card border-0 shadow-sm">
                 <div class="card-header bg-light border-0">
                     <div class="d-flex justify-content-between align-items-center">
                         <h5 class="card-title mb-0">
-                            <i class="fas fa-list text-info me-2"></i>Purchase Orders
+                            <i class="fas fa-list text-info me-2"></i>Sales Transactions
                         </h5>
-                        @if($purchases->count() > 0)
+                        @if($sales->count() > 0)
                             <span class="badge bg-info fs-6 px-3 py-2">
-                                {{ $purchases->total() }} orders
+                                {{ $sales->total() }} transactions
                             </span>
                         @endif
                     </div>
                 </div>
                 
                 <div class="card-body">
-                    @if($purchases->count() > 0)
+                    @if($sales->count() > 0)
                         <div class="table-responsive">
                             <table class="table table-hover align-middle">
                                 <thead class="table-light">
                                     <tr>
-                                        <th>Order #</th>
+                                        <th>Sale #</th>
                                         <th>Date</th>
-                                        <th>Supplier</th>
+                                        <th>Customer</th>
                                         <th>Items</th>
                                         <th>Total Amount</th>
                                         <th>Status</th>
@@ -335,32 +335,32 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    @foreach($purchases as $purchase)
+                                    @foreach($sales as $sale)
                                         <tr>
                                             <td>
-                                                <div class="fw-semibold text-primary">#{{ $purchase->Nota }}</div>
-                                                <div class="text-muted small">{{ \Carbon\Carbon::parse($purchase->TglNota)->format('M d, Y') }}</div>
+                                                <div class="fw-semibold text-primary">#{{ $sale->Nota }}</div>
+                                                <div class="text-muted small">{{ \Carbon\Carbon::parse($sale->TglNota)->format('M d, Y') }}</div>
                                             </td>
                                             <td>
-                                                <div>{{ \Carbon\Carbon::parse($purchase->TglNota)->format('d M Y') }}</div>
-                                                <div class="text-muted small">{{ \Carbon\Carbon::parse($purchase->TglNota)->format('l') }}</div>
+                                                <div>{{ \Carbon\Carbon::parse($sale->TglNota)->format('d M Y') }}</div>
+                                                <div class="text-muted small">{{ \Carbon\Carbon::parse($sale->TglNota)->format('l') }}</div>
                                             </td>
                                             <td>
                                                 <div class="d-flex align-items-center">
-                                                    <i class="fas fa-truck text-muted me-2"></i>
-                                                    <span>{{ $purchase->supplier->NmSupplier ?? 'Unknown' }}</span>
+                                                    <i class="fas fa-user text-muted me-2"></i>
+                                                    <span>{{ $sale->customer->NmPelanggan ?? 'Unknown' }}</span>
                                                 </div>
                                             </td>
                                             <td>
-                                                <span class="badge bg-secondary">{{ $purchase->purchaseDetails->count() }} items</span>
+                                                <span class="badge bg-secondary">{{ $sale->saleDetails->count() }} items</span>
                                             </td>
                                             <td>
                                                 <div class="fw-semibold">
                                                     @php
-                                                        $subtotal = $purchase->purchaseDetails->sum(function($detail) {
-                                                            return $detail->Jumlah * ($detail->drug->HargaBeli ?? 0);
+                                                        $subtotal = $sale->saleDetails->sum(function($detail) {
+                                                            return $detail->Jumlah * $detail->HargaJual;
                                                         });
-                                                        $total = $subtotal - ($purchase->Diskon ?? 0);
+                                                        $total = $subtotal - ($sale->Diskon ?? 0);
                                                     @endphp
                                                     Rp {{ number_format($total, 0, ',', '.') }}
                                                 </div>
@@ -370,11 +370,11 @@
                                             </td>
                                             <td>
                                                 <div class="btn-group btn-group-sm">
-                                                    <a href="{{ route('purchases.show', $purchase->Nota) }}" 
+                                                    <a href="{{ route('sales.show', $sale->Nota) }}" 
                                                        class="btn btn-outline-info" title="View Details">
                                                         <i class="fas fa-eye"></i>
                                                     </a>
-                                                    <a href="{{ route('purchases.receipt', $purchase->Nota) }}" 
+                                                    <a href="{{ route('sales.receipt', $sale->Nota) }}" 
                                                        class="btn btn-outline-primary" title="View Receipt">
                                                         <i class="fas fa-receipt"></i>
                                                     </a>
@@ -389,10 +389,10 @@
                         <!-- Pagination -->
                         <div class="d-flex justify-content-between align-items-center mt-4">
                             <div class="text-muted">
-                                Showing {{ $purchases->firstItem() }} to {{ $purchases->lastItem() }} of {{ $purchases->total() }} purchase orders
+                                Showing {{ $sales->firstItem() }} to {{ $sales->lastItem() }} of {{ $sales->total() }} sales transactions
                             </div>
                             <div>
-                                {{ $purchases->appends(request()->query())->links() }}
+                                {{ $sales->appends(request()->query())->links() }}
                             </div>
                         </div>
                     @else
@@ -402,11 +402,11 @@
                             </div>
                             <h4 class="text-info mb-3">No Data Found</h4>
                             <p class="text-muted mb-4">
-                                No purchase orders found for the selected date range and filters.<br>
+                                No sales transactions found for the selected date range and filters.<br>
                                 Try adjusting your filter criteria.
                             </p>
-                            <a href="{{ route('purchases.create') }}" class="btn btn-primary">
-                                <i class="fas fa-plus me-1"></i> Create Purchase Order
+                            <a href="{{ route('sales.create') }}" class="btn btn-primary">
+                                <i class="fas fa-plus me-1"></i> Create Sale Transaction
                             </a>
                         </div>
                     @endif

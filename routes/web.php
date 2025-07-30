@@ -80,8 +80,6 @@ Route::middleware(['auth', 'role.redirect'])->group(function () {
     Route::group(['prefix' => 'reports'], function () {
         Route::get('/sales', [App\Http\Controllers\ReportController::class, 'salesReport'])->name('reports.sales');
         Route::get('/sales/export', [App\Http\Controllers\ReportController::class, 'exportSalesReport'])->name('reports.sales.export');
-        Route::get('/inventory', [App\Http\Controllers\ReportController::class, 'inventoryReport'])->name('reports.inventory');
-        Route::get('/financial', [App\Http\Controllers\ReportController::class, 'financialReport'])->name('reports.financial');
     });
 });
 
