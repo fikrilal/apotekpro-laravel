@@ -25,7 +25,7 @@
                     <h5 class="card-title mb-0">Drug Information</h5>
                 </div>
                 <div class="card-body">
-                    <form action="{{ route('drugs.store') }}" method="POST">
+                    <form action="{{ route('drugs.store') }}" method="POST" enctype="multipart/form-data">
                         @csrf
                         
                         <!-- Basic Information -->
@@ -185,6 +185,20 @@
                             @error('status')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
+                        </div>
+
+                        <!-- Drug Image -->
+                        <div class="mb-3">
+                            <label for="img" class="form-label">Drug Image</label>
+                            <input type="file" 
+                                   class="form-control @error('img') is-invalid @enderror" 
+                                   id="img" 
+                                   name="img" 
+                                   accept="image/*">
+                            @error('img')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                            <div class="form-text">Upload image (JPEG, PNG, JPG, GIF) - Max 2MB</div>
                         </div>
 
                         <!-- Expiry Date -->

@@ -35,7 +35,7 @@
                     <small class="text-muted">Drug Code: {{ $drug->KdObat }}</small>
                 </div>
                 <div class="card-body">
-                    <form action="{{ route('drugs.update', $drug->KdObat) }}" method="POST">
+                    <form action="{{ route('drugs.update', $drug->KdObat) }}" method="POST" enctype="multipart/form-data">
                         @csrf
                         @method('PUT')
                         
@@ -120,6 +120,26 @@
                                     @enderror
                                 </div>
                             </div>
+                        </div>
+
+                        <!-- Drug Image -->
+                        <div class="mb-3">
+                            <label for="img" class="form-label">Drug Image</label>
+                            @if($drug->img)
+                                <div class="mb-2">
+                                    <img src="{{ asset($drug->img) }}" alt="{{ $drug->NmObat }}" class="img-thumbnail" style="max-width: 200px; max-height: 200px;">
+                                    <div class="form-text">Current image</div>
+                                </div>
+                            @endif
+                            <input type="file" 
+                                   class="form-control @error('img') is-invalid @enderror" 
+                                   id="img" 
+                                   name="img" 
+                                   accept="image/*">
+                            @error('img')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                            <div class="form-text">Upload new image (JPEG, PNG, JPG, GIF) - Max 2MB. Leave empty to keep current image.</div>
                         </div>
 
                         <!-- Expiry Date -->

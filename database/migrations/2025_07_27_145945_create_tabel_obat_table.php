@@ -20,6 +20,7 @@ return new class extends Migration
             $table->decimal('HargaJual', 10, 2); // Selling Price
             $table->integer('Stok'); // Stock Quantity
             $table->string('KdSupplier'); // Supplier Code (Foreign Key)
+            $table->string('img')->nullable(); // Drug Image
             $table->enum('status', ['active', 'inactive'])->default('active'); // Drug status (MVP requirement)
             $table->timestamps();
             

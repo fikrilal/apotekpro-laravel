@@ -26,6 +26,27 @@
     </div>
 
     <div class="row">
+        <!-- Drug Image -->
+        <div class="col-md-4 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">Drug Image</h5>
+                </div>
+                <div class="card-body text-center">
+                    @if($drug->img)
+                        <img src="{{ asset($drug->img) }}" alt="{{ $drug->NmObat }}" class="img-fluid rounded" style="max-height: 300px; object-fit: cover;">
+                    @else
+                        <div class="bg-light d-flex align-items-center justify-content-center" style="height: 300px;">
+                            <div class="text-center">
+                                <i class="fas fa-pills fa-4x text-muted mb-3"></i>
+                                <p class="text-muted">No image available</p>
+                            </div>
+                        </div>
+                    @endif
+                </div>
+            </div>
+        </div>
+
         <!-- Main Drug Information -->
         <div class="col-md-8">
             <div class="card">

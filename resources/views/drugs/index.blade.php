@@ -72,6 +72,7 @@
                     <table class="table table-striped table-hover">
                         <thead class="table-dark">
                             <tr>
+                                <th>Image</th>
                                 <th>Code</th>
                                 <th>Name</th>
                                 <th>Type</th>
@@ -88,6 +89,15 @@
                         <tbody>
                             @foreach($drugs as $drug)
                                 <tr>
+                                    <td>
+                                        @if($drug->img)
+                                            <img src="{{ asset($drug->img) }}" alt="{{ $drug->NmObat }}" class="img-thumbnail" style="width: 50px; height: 50px; object-fit: cover;">
+                                        @else
+                                            <div class="bg-light d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                                <i class="fas fa-pills text-muted"></i>
+                                            </div>
+                                        @endif
+                                    </td>
                                     <td>{{ $drug->KdObat }}</td>
                                     <td>{{ $drug->NmObat }}</td>
                                     <td>{{ $drug->Jenis }}</td>

@@ -7,7 +7,11 @@
             <div class="card-body">
                 <div class="row">
                     <div class="col-md-4 text-center">
-                        <i class="fas fa-pills fa-5x text-primary mb-3"></i>
+                        @if($drug->img)
+                            <img src="{{ asset($drug->img) }}" alt="{{ $drug->NmObat }}" class="img-fluid rounded mb-3" style="max-height: 300px; object-fit: cover;">
+                        @else
+                            <i class="fas fa-pills fa-5x text-primary mb-3"></i>
+                        @endif
                     </div>
                     <div class="col-md-8">
                         <h2>{{ $drug->NmObat }}</h2>

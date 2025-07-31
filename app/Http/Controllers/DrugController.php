@@ -6,6 +6,7 @@ use App\Models\Drug;
 use App\Models\Supplier;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
 
 class DrugController extends Controller
@@ -49,9 +50,18 @@ class DrugController extends Controller
                 'HargaJual' => 'required|numeric|min:0|gte:HargaBeli',
                 'Stok' => 'required|integer|min:0',
                 'KdSupplier' => 'required|string|exists:tabel_supplier,KdSupplier',
+                'img' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
                 'status' => 'sometimes|in:active,inactive',
                 'TanggalKadaluarsa' => 'nullable|date|after:today'
             ]);
+
+            // Handle image upload
+            if ($request->hasFile('img')) {
+                $image = $request->file('img');
+                $imageName = time() . '_' . $image->getClientOriginalName();
+                $image->storeAs('public/products', $imageName);
+                $validatedData['img'] = 'storage/products/' . $imageName;
+            }
 
             // Set default status if not provided
             $validatedData['status'] = $validatedData['status'] ?? 'active';
@@ -122,9 +132,23 @@ class DrugController extends Controller
                 'HargaJual' => 'required|numeric|min:0|gte:HargaBeli',
                 'Stok' => 'required|integer|min:0',
                 'KdSupplier' => 'required|string|exists:tabel_supplier,KdSupplier',
+                'img' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
                 'status' => 'sometimes|in:active,inactive',
                 'TanggalKadaluarsa' => 'nullable|date|after:today'
             ]);
+
+            // Handle image upload
+            if ($request->hasFile('img')) {
+                // Delete old image if exists
+                if ($drug->img && Storage::disk('public')->exists(str_replace('storage/', '', $drug->img))) {
+                    Storage::disk('public')->delete(str_replace('storage/', '', $drug->img));
+                }
+                
+                $image = $request->file('img');
+                $imageName = time() . '_' . $image->getClientOriginalName();
+                $image->storeAs('public/products', $imageName);
+                $validatedData['img'] = 'storage/products/' . $imageName;
+            }
 
             $drug->update($validatedData);
 

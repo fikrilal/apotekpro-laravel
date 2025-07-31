@@ -41,6 +41,7 @@ class Drug extends Model
         'HargaJual',
         'Stok',
         'KdSupplier',
+        'img',
         'status',
         'TanggalKadaluarsa',
     ];

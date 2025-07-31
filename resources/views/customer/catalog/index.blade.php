@@ -73,6 +73,14 @@
                 @foreach($drugs as $drug)
                     <div class="col-md-4 col-sm-6 mb-4">
                         <div class="card product-card h-100">
+                            <!-- Drug Image -->
+                            @if($drug->img)
+                                <img src="{{ asset($drug->img) }}" class="card-img-top" alt="{{ $drug->NmObat }}" style="height: 200px; object-fit: cover;">
+                            @else
+                                <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
+                                    <i class="fas fa-pills fa-3x text-muted"></i>
+                                </div>
+                            @endif
                             <div class="card-body d-flex flex-column">
                                 <h5 class="card-title">{{ $drug->NmObat }}</h5>
                                 <p class="card-text text-muted small">{{ $drug->KdObat }}</p>
