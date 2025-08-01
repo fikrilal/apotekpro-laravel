@@ -4,6 +4,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\CustomerController;
+use App\Http\Controllers\ApotekerController;
 use App\Http\Controllers\DrugController;
 use App\Http\Controllers\PurchaseController;
 use App\Http\Controllers\Customer\CatalogController;
@@ -55,6 +56,9 @@ Route::middleware(['auth', 'role.redirect'])->group(function () {
 
         // Customer Routes (Admin Only)
         Route::resource('customers', CustomerController::class);
+
+        // Apoteker Routes (Admin Only)
+        Route::resource('apoteker', ApotekerController::class);
     });
 
     // Drug Routes (Available to Admin and Pharmacist)

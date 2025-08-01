@@ -193,6 +193,37 @@
             </li>
             @endif
 
+            <!-- Apoteker Management - Admin Only -->
+            @if(Auth::user()->role === 'admin')
+            <li class="nav-item mb-1">
+                <a class="sidebar-link {{ Request::routeIs('apoteker.*') ? 'sidebar-link-section-active' : '' }} d-flex align-items-center py-2 px-3 rounded mx-2" 
+                   data-bs-toggle="collapse" 
+                   data-bs-target="#apotekerSubmenu" 
+                   aria-expanded="{{ Request::routeIs('apoteker.*') ? 'true' : 'false' }}"
+                   role="button">
+                    <i class="fas fa-user-md me-3 sidebar-icon text-info"></i>
+                    Apoteker
+                    <i class="fas fa-chevron-down ms-auto small"></i>
+                </a>
+                <div class="collapse {{ Request::routeIs('apoteker.*') ? 'show' : '' }}" id="apotekerSubmenu">
+                    <ul class="nav flex-column ms-4 mt-1">
+                        <li class="nav-item">
+                            <a href="{{ route('apoteker.index') }}" class="sidebar-sublink {{ Request::routeIs('apoteker.index') ? 'sidebar-sublink-active' : '' }} py-2 px-3 rounded mx-2 small">
+                                <i class="fas fa-circle me-2" style="font-size: 6px;"></i>
+                                All Apoteker
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{{ route('apoteker.create') }}" class="sidebar-sublink {{ Request::routeIs('apoteker.create') ? 'sidebar-sublink-active' : '' }} py-2 px-3 rounded mx-2 small">
+                                <i class="fas fa-circle me-2" style="font-size: 6px;"></i>
+                                Add Apoteker
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+            @endif
+
             <!-- Purchase Management -->
             <li class="nav-item mb-1">
                 <a class="sidebar-link {{ Request::routeIs('purchases.*') ? 'sidebar-link-section-active' : '' }} d-flex align-items-center py-2 px-3 rounded mx-2" 

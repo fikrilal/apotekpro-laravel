@@ -145,6 +145,31 @@
                     </ul>
                 </li>
 
+                <!-- Apoteker Management -->
+                <li class="nav-item {{ Request::routeIs('apoteker.*') ? 'menu-open' : '' }}">
+                    <a href="#" class="nav-link {{ Request::routeIs('apoteker.*') ? 'active' : '' }}">
+                        <i class="nav-icon fas fa-user-md"></i>
+                        <p>
+                            Apoteker
+                            <i class="fas fa-angle-left right"></i>
+                        </p>
+                    </a>
+                    <ul class="nav nav-treeview">
+                        <li class="nav-item">
+                            <a href="{{ route('apoteker.index') }}" class="nav-link {{ Request::routeIs('apoteker.index') ? 'active' : '' }}">
+                                <i class="far fa-circle nav-icon"></i>
+                                <p>All Apoteker</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{{ route('apoteker.create') }}" class="nav-link {{ Request::routeIs('apoteker.create') ? 'active' : '' }}">
+                                <i class="far fa-circle nav-icon"></i>
+                                <p>Add Apoteker</p>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
                 <!-- Sales Management (Future) -->
                 <li class="nav-item">
                     <a href="#" class="nav-link">
